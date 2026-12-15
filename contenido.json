@@ -4,7 +4,7 @@
     {
       "id": "r01-que-es-la-yapa",
       "tipo": "reel",
-      "fecha": "2026-12-21",
+      "fecha": "2026-12-15",
       "hora": "20:00",
       "aprobado": true,
       "redes": [
@@ -56,7 +56,7 @@
     {
       "id": "h01-tip-premio-cerca",
       "tipo": "historia",
-      "fecha": "2026-12-22",
+      "fecha": "2026-12-16",
       "hora": "10:00",
       "aprobado": true,
       "redes": [
@@ -75,7 +75,7 @@
     {
       "id": "c01-como-funciona",
       "tipo": "carrusel",
-      "fecha": "2026-12-23",
+      "fecha": "2026-12-17",
       "hora": "12:30",
       "aprobado": true,
       "redes": [
@@ -121,7 +121,7 @@
     {
       "id": "h02-pregunta-carton",
       "tipo": "historia",
-      "fecha": "2026-12-24",
+      "fecha": "2026-12-18",
       "hora": "10:00",
       "aprobado": true,
       "redes": [
@@ -140,7 +140,7 @@
     {
       "id": "r02-diciembre-enero",
       "tipo": "reel",
-      "fecha": "2026-12-26",
+      "fecha": "2026-12-20",
       "hora": "20:00",
       "aprobado": true,
       "redes": [
@@ -182,7 +182,7 @@
     {
       "id": "h03-reel-r01",
       "tipo": "historia",
-      "fecha": "2026-12-26",
+      "fecha": "2026-12-20",
       "hora": "11:00",
       "aprobado": true,
       "redes": [
@@ -194,7 +194,7 @@
     {
       "id": "r03-adios-carton",
       "tipo": "reel",
-      "fecha": "2026-12-28",
+      "fecha": "2026-12-22",
       "hora": "20:00",
       "aprobado": true,
       "redes": [
@@ -236,7 +236,7 @@
     {
       "id": "h04-tip-nombre-premio",
       "tipo": "historia",
-      "fecha": "2026-12-29",
+      "fecha": "2026-12-23",
       "hora": "10:00",
       "aprobado": true,
       "redes": [
@@ -255,7 +255,7 @@
     {
       "id": "c02-premios-por-rubro",
       "tipo": "carrusel",
-      "fecha": "2026-12-30",
+      "fecha": "2026-12-24",
       "hora": "12:30",
       "aprobado": true,
       "redes": [
@@ -319,7 +319,7 @@
     {
       "id": "h05-pregunta-yapa-enero",
       "tipo": "historia",
-      "fecha": "2026-12-31",
+      "fecha": "2026-12-25",
       "hora": "10:00",
       "aprobado": true,
       "redes": [
@@ -338,7 +338,7 @@
     {
       "id": "r04-a-prueba-de-vivos",
       "tipo": "reel",
-      "fecha": "2027-01-02",
+      "fecha": "2026-12-27",
       "hora": "20:00",
       "aprobado": true,
       "redes": [
@@ -374,7 +374,7 @@
     {
       "id": "h06-reel-r03",
       "tipo": "historia",
-      "fecha": "2027-01-02",
+      "fecha": "2026-12-27",
       "hora": "11:00",
       "aprobado": true,
       "redes": [
@@ -386,7 +386,7 @@
     {
       "id": "r05-para-cafes",
       "tipo": "reel",
-      "fecha": "2027-01-04",
+      "fecha": "2026-12-29",
       "hora": "20:00",
       "aprobado": true,
       "redes": [
@@ -432,7 +432,7 @@
     {
       "id": "h07-tip-equipo",
       "tipo": "historia",
-      "fecha": "2027-01-05",
+      "fecha": "2026-12-30",
       "hora": "10:00",
       "aprobado": true,
       "redes": [
@@ -451,7 +451,7 @@
     {
       "id": "c03-errores-comunes",
       "tipo": "carrusel",
-      "fecha": "2027-01-06",
+      "fecha": "2026-12-31",
       "hora": "12:30",
       "aprobado": true,
       "redes": [
@@ -498,7 +498,7 @@
     {
       "id": "h08-pregunta-cuantos-vuelven",
       "tipo": "historia",
-      "fecha": "2027-01-07",
+      "fecha": "2027-01-01",
       "hora": "10:00",
       "aprobado": true,
       "redes": [
@@ -517,7 +517,7 @@
     {
       "id": "r06-resenas-google",
       "tipo": "reel",
-      "fecha": "2027-01-08",
+      "fecha": "2027-01-02",
       "hora": "20:00",
       "aprobado": true,
       "redes": [
@@ -558,7 +558,7 @@
     {
       "id": "h09-reel-r05",
       "tipo": "historia",
-      "fecha": "2027-01-09",
+      "fecha": "2027-01-03",
       "hora": "11:00",
       "aprobado": true,
       "redes": [
@@ -570,7 +570,7 @@
     {
       "id": "r07-para-almacenes",
       "tipo": "reel",
-      "fecha": "2027-01-11",
+      "fecha": "2027-01-05",
       "hora": "20:00",
       "aprobado": true,
       "redes": [
@@ -611,7 +611,7 @@
     {
       "id": "h10-tip-celebra",
       "tipo": "historia",
-      "fecha": "2027-01-12",
+      "fecha": "2027-01-06",
       "hora": "10:00",
       "aprobado": true,
       "redes": [
@@ -630,7 +630,7 @@
     {
       "id": "c04-que-mirar-cada-semana",
       "tipo": "carrusel",
-      "fecha": "2027-01-13",
+      "fecha": "2027-01-07",
       "hora": "12:30",
       "aprobado": true,
       "redes": [
@@ -672,7 +672,7 @@
     {
       "id": "h11-pregunta-rubro",
       "tipo": "historia",
-      "fecha": "2027-01-14",
+      "fecha": "2027-01-08",
       "hora": "10:00",
       "aprobado": true,
       "redes": [
@@ -691,7 +691,7 @@
     {
       "id": "r08-campanas-grupo-control",
       "tipo": "reel",
-      "fecha": "2027-01-15",
+      "fecha": "2027-01-09",
       "hora": "20:00",
       "aprobado": true,
       "redes": [
@@ -732,7 +732,7 @@
     {
       "id": "h12-reel-r07",
       "tipo": "historia",
-      "fecha": "2027-01-16",
+      "fecha": "2027-01-10",
       "hora": "11:00",
       "aprobado": true,
       "redes": [
