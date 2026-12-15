@@ -68,4 +68,6 @@ Las palabras entre `*asteriscos*` salen en naranja. `"claro": true` usa fondo cl
 
 - La API de Instagram no pone encuestas, stickers de enlace ni música de su biblioteca. Las historias de pregunta piden respuesta por mensaje.
 - Si "compartir automáticamente en Facebook" no toma los posts hechos por API, se agrega la publicación directa en la página de Facebook.
-- GitHub a veces atrasa los flujos programados. Marea usa un reloj en Cloudflare para dispararlos a la hora; se puede copiar si hace falta.
+- GitHub a veces atrasa los flujos programados (horas). La carpeta `reloj/` es un Worker de Cloudflare, como el de Marea, que dispara cada post a su hora:
+  en `reloj/`, `npx wrangler deploy` y `npx wrangler secret put GH_TOKEN` (token fine-grained de usiv-code con *Actions: Read and write* solo sobre este repo).
+  Revisa que funcione abriendo `https://layapa-reloj.<tu-subdominio>.workers.dev/?probar=1`.

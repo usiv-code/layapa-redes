@@ -1,0 +1,11 @@
+{
+  // layapa-reloj: dispara la publicación de La Yapa a la hora de cada post (ver index.js).
+  // Publicar:  npx wrangler deploy   ·   Token:  npx wrangler secret put GH_TOKEN
+  "name": "layapa-reloj",
+  "main": "index.js",
+  "compatibility_date": "2026-11-01",
+  "triggers": { "crons": ["2,32 * * * *"] },
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}
