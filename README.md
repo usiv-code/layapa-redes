@@ -71,3 +71,16 @@ Las palabras entre `*asteriscos*` salen en naranja. `"claro": true` usa fondo cl
 - GitHub a veces atrasa los flujos programados (horas). La carpeta `reloj/` es un Worker de Cloudflare, como el de Marea, que dispara cada post a su hora:
   en `reloj/`, `npx wrangler deploy` y `npx wrangler secret put GH_TOKEN` (token fine-grained de usiv-code con *Actions: Read and write* solo sobre este repo).
   Revisa que funcione abriendo `https://layapa-reloj.<tu-subdominio>.workers.dev/?probar=1`.
+
+## Facebook (directo en la página)
+
+Lo que se publica en Instagram por la API **no** se comparte solo en Facebook, aunque las cuentas estén unidas. Por eso el robot publica también directo en la página La Yapa: reels como video y carruseles como post con fotos. Las historias quedan solo en Instagram.
+
+Necesita que el token del usuario del sistema tenga el permiso **pages_manage_posts**. Mientras no lo tenga, el robot se lo salta sin error y el correo dice "el token aún no tiene pages_manage_posts". Para activarlo: business.facebook.com → Configuración → Usuarios del sistema → tu usuario → **Generar token**, app *La Yapa Redes*, marca los mismos permisos de antes **más pages_manage_posts**, y reemplaza el secreto `IG_ACCESS_TOKEN` en GitHub. Compruébalo con Actions → *Revisar conexión con Instagram* (debe decir "Publicar en la página de Facebook: SÍ"). Para apagarlo: variable `FACEBOOK_DIRECTO=no`.
+
+## Correo después de cada publicación (lo envía GitHub)
+
+Igual que Marea: al publicar llega un correo con los enlaces y, en los reels, el enlace para descargar el video y el texto para subirlo a TikTok. Se configura una vez:
+
+1. Entra a myaccount.google.com con **layapausiv@gmail.com**, activa la **Verificación en 2 pasos** y en **myaccount.google.com/apppasswords** crea una contraseña de aplicación *La Yapa GitHub*.
+2. En GitHub → layapa-redes → Settings → Secrets and variables → Actions, crea los secretos `GMAIL_USER` = `layapausiv@gmail.com`, `GMAIL_APP_PASSWORD` = las 16 letras sin espacios, y `CORREO_AVISO` = el correo donde quieres recibirlo.

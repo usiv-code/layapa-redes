@@ -258,6 +258,36 @@ def _publicar_ig(c, info):
     return {'id': pub['id'], 'permalink': perma}
 
 
+def _publicar_fb(c, info):
+    """Publica en la página de Facebook (lo que sale por la API en Instagram no se comparte solo).
+    Necesita que el token tenga pages_manage_posts. Las historias no van a Facebook."""
+    if info['tipo'] == 'historia':
+        return {'omitido': 'las historias no se publican en Facebook'}
+    u = _usuario(c)
+    tk = urllib.parse.quote(c['token'])
+    perm = graph(f"{c['base']}/{VER}/me/permissions?access_token={tk}").get('data', [])
+    if not any(p.get('permission') == 'pages_manage_posts' and p.get('status') == 'granted' for p in perm):
+        return {'omitido': 'el token aún no tiene pages_manage_posts'}
+    pags = graph(f"{c['base']}/{VER}/me/accounts?fields=id,name,access_token,instagram_business_account&access_token={tk}").get('data', [])
+    quiero = os.environ.get('FB_PAGE_ID')
+    pag = next((p for p in pags if quiero and p['id'] == quiero), None) \
+        or next((p for p in pags if (p.get('instagram_business_account') or {}).get('id') == u), None)
+    if not pag:
+        raise RuntimeError('no encontré la página de Facebook unida a la cuenta de Instagram (o define FB_PAGE_ID)')
+    ptk = pag['access_token']
+    base = f"{c['base']}/{VER}/{pag['id']}"
+    url = lambda a: f"{c['url']}/{a}"
+    if info['tipo'] == 'reel':
+        r = graph(f'{base}/videos', {'file_url': url(info['archivos'][0]), 'description': info['texto'], 'access_token': ptk})
+        return {'id': r['id'], 'permalink': f"https://www.facebook.com/{r['id']}"}
+    fotos = [graph(f'{base}/photos', {'url': url(a), 'published': 'false', 'access_token': ptk})['id'] for a in info['archivos']]
+    datos = {'message': info['texto'], 'access_token': ptk}
+    for i, fid in enumerate(fotos):
+        datos[f'attached_media[{i}]'] = json.dumps({'media_fbid': fid})
+    r = graph(f'{base}/feed', datos)
+    return {'id': r['id'], 'permalink': f"https://www.facebook.com/{r['id']}"}
+
+
 def _ya_en_instagram(c, texto):
     """Evita duplicados si un intento anterior publicó pero no alcanzó a guardar el resultado."""
     if not texto:
@@ -291,6 +321,12 @@ def publicar(id_, carpeta):
         log(f"Instagram listo: {ig.get('permalink')}" + (' (ya estaba publicado)' if ig.get('ya_estaba') else ''))
     except Exception as e:
         errores.append(f'Instagram: {e}')
+    if 'facebook' in p.get('redes', []) and c['token'] and _es_eaa(c) and os.environ.get('FACEBOOK_DIRECTO', 'si') != 'no':
+        try:
+            salida['facebook'] = _publicar_fb(c, info)
+            log(f"Facebook: {salida['facebook']}")
+        except Exception as e:
+            errores.append(f'Facebook: {e}')
     if p['tipo'] == 'reel' and 'tiktok' in p.get('redes', []) and tiktok_activo():
         try:
             salida['tiktok'] = tiktok_subir(os.path.join(carpeta, info['archivos'][0]), info['texto'])
@@ -302,7 +338,13 @@ def publicar(id_, carpeta):
         'asunto': ('✅ La Yapa publicó' if salida['ok'] else '⚠️ La Yapa no pudo publicar') + f": {p.get('tema', id_)}",
         'texto': '\n'.join([f"Post: {p.get('tema', id_)} ({p['tipo']})",
                             f"Instagram: {(salida.get('instagram') or {}).get('permalink') or 'no publicado'}",
+                            f"Facebook: {(salida.get('facebook') or {}).get('permalink') or (salida.get('facebook') or {}).get('omitido') or 'no publicado'}",
                             *([f"TikTok: quedó en la bandeja de la app, publícalo desde ahí."] if (salida.get('tiktok') or {}).get('modo') == 'borrador' else []),
+                            *(['', 'Para subirlo a TikTok:',
+                               f"1. Descarga el video: {c['url']}/{info['archivos'][0]}",
+                               '2. En TikTok toca +, elige el video y pega el texto de abajo.',
+                               '3. Si quieres, cámbiale la música por una en tendencia y publica.',
+                               '', 'Texto:', info.get('texto', '')] if p['tipo'] == 'reel' and (salida.get('tiktok') or {}).get('modo') != 'borrador' else []),
                             *(['', 'Errores:', *errores] if errores else [])])}
     with open(os.path.join(carpeta, f'resultado-{id_}.json'), 'w', encoding='utf-8') as f:
         json.dump(salida, f, ensure_ascii=False, indent=1)
