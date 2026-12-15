@@ -200,6 +200,20 @@ def revisar():
         log(f"Permiso para publicar OK · usadas {d.get('quota_usage', 0)} de {(d.get('config') or {}).get('quota_total', '?')} en 24 h")
     except Exception as e:
         raise SystemExit(f'El token lee la cuenta pero no tiene permiso para publicar (instagram_content_publish): {e}')
+    if _es_eaa(c):
+        try:
+            perm = graph(f"{c['base']}/{VER}/me/permissions?access_token={tk}")
+            dados = sorted(p['permission'] for p in perm.get('data', []) if p.get('status') == 'granted')
+            log('Permisos del token: ' + ', '.join(dados))
+            log('Publicar en la página de Facebook: ' + ('SÍ (pages_manage_posts)' if 'pages_manage_posts' in dados else 'NO, falta pages_manage_posts'))
+        except Exception as e:
+            log(f'No pude leer los permisos: {e}')
+        try:
+            pags = graph(f"{c['base']}/{VER}/me/accounts?fields=name,id,tasks&access_token={tk}")
+            for p in pags.get('data', []):
+                log(f"Página: {p.get('name')} (ID {p.get('id')}) · tareas: {', '.join(p.get('tasks') or [])}")
+        except Exception as e:
+            log(f'No pude leer las páginas: {e}')
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
             f.write(f"### Conexión con Instagram ✅\n\n@{r.get('username')} (ID {u}). No se publicó nada.\n")
