@@ -335,6 +335,22 @@ def _ya_en_instagram(c, texto):
     return None
 
 
+def solo_fb(id_):
+    """Publica en la página de Facebook un post que ya salió en Instagram (sin volver a publicarlo allá)."""
+    p = post(id_)
+    if p.get('aprobado') is not True:
+        raise SystemExit(f'El post "{id_}" no está aprobado')
+    c = _cfg()
+    if p['tipo'] == 'reel':
+        archivos = [f'{id_}-reel.mp4']
+    else:
+        archivos = [f'{id_}-{i}.jpg' for i in range(1, len(p.get('laminas', p.get('diapositivas', []))) + 1)]
+    r = _publicar_fb(c, {'tipo': p['tipo'], 'archivos': archivos, 'texto': texto_post(p)})
+    log('Facebook:', json.dumps(r, ensure_ascii=False))
+    if 'omitido' in r:
+        raise SystemExit(1)
+
+
 def publicar(id_, carpeta):
     p = post(id_)
     if p.get('aprobado') is not True and '--forzar' not in sys.argv:
@@ -513,6 +529,8 @@ if __name__ == '__main__':
         renovar_token()
     elif a[0] == '--revisar':
         revisar()
+    elif a[0] == '--solo-fb':
+        solo_fb(a[1])
     elif a[0] == '--portada-fb':
         portada_fb(a[1])
     elif a[0] == '--tiktok-url':

@@ -1,0 +1,34 @@
+# La Yapa · publica en la página de Facebook un post que ya salió en Instagram.
+# Actions → Publicar en Facebook un post ya publicado → Run workflow (escribe el id).
+name: Publicar en Facebook un post ya publicado
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: 'id del post en contenido.json (ej: r01-que-es-la-yapa)'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar
+
+jobs:
+  facebook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ vars.IG_USER_ID }}
+      IG_USUARIO: ${{ vars.IG_USUARIO || 'layapausiv' }}
+      FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
+      PUBLIC_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Publicar en la página
+        run: python layapa_redes.py --solo-fb "${{ inputs.id }}"
