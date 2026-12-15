@@ -93,7 +93,7 @@ jobs:
             cp -r /tmp/paginas/. .
             touch .nojekyll
             for f in /tmp/medios/$ID*.mp4 /tmp/medios/$ID*.jpg; do [ -f "$f" ] && cp "$f" .; done
-            git add -A . ':!medios' ':!__pycache__'
+            git add -A . ':(exclude)medios' ':(exclude)__pycache__'
             git commit -qm "Medios $ID" || true
             git push -q origin medios && break
             sleep 10
