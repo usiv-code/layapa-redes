@@ -269,6 +269,32 @@ def _publicar_ig(c, info):
     return {'id': pub['id'], 'permalink': perma}
 
 
+def _pagina_fb(c):
+    """La página de Facebook unida a la cuenta de Instagram (o la de FB_PAGE_ID), con su token de página."""
+    u = _usuario(c)
+    tk = urllib.parse.quote(c['token'])
+    pags = graph(f"{c['base']}/{VER}/me/accounts?fields=id,name,access_token,instagram_business_account&access_token={tk}").get('data', [])
+    quiero = os.environ.get('FB_PAGE_ID')
+    pag = next((p for p in pags if quiero and p['id'] == quiero), None) \
+        or next((p for p in pags if (p.get('instagram_business_account') or {}).get('id') == u), None)
+    if not pag:
+        raise RuntimeError('no encontré la página de Facebook unida a la cuenta de Instagram (o define FB_PAGE_ID)')
+    return pag
+
+
+def portada_fb(url_imagen):
+    """Pone la foto de portada de la página de Facebook (sin publicar una noticia en el muro).
+    Necesita pages_manage_metadata y pages_manage_posts en el token."""
+    c = _cfg()
+    pag = _pagina_fb(c)
+    ptk = pag['access_token']
+    base = f"{c['base']}/{VER}/{pag['id']}"
+    foto = graph(f'{base}/photos', {'url': url_imagen, 'published': 'false', 'no_story': 'true', 'access_token': ptk})['id']
+    graph(base, {'cover': foto, 'no_feed_story': 'true', 'access_token': ptk})
+    r = graph(f"{base}?fields=name,cover&access_token={urllib.parse.quote(ptk)}")
+    log('Portada puesta en', r.get('name'), '·', (r.get('cover') or {}).get('source', '(sin portada)'))
+
+
 def _publicar_fb(c, info):
     """Publica en la página de Facebook (lo que sale por la API en Instagram no se comparte solo).
     Necesita que el token tenga pages_manage_posts. Las historias no van a Facebook."""
@@ -279,12 +305,7 @@ def _publicar_fb(c, info):
     perm = graph(f"{c['base']}/{VER}/me/permissions?access_token={tk}").get('data', [])
     if not any(p.get('permission') == 'pages_manage_posts' and p.get('status') == 'granted' for p in perm):
         return {'omitido': 'el token aún no tiene pages_manage_posts'}
-    pags = graph(f"{c['base']}/{VER}/me/accounts?fields=id,name,access_token,instagram_business_account&access_token={tk}").get('data', [])
-    quiero = os.environ.get('FB_PAGE_ID')
-    pag = next((p for p in pags if quiero and p['id'] == quiero), None) \
-        or next((p for p in pags if (p.get('instagram_business_account') or {}).get('id') == u), None)
-    if not pag:
-        raise RuntimeError('no encontré la página de Facebook unida a la cuenta de Instagram (o define FB_PAGE_ID)')
+    pag = _pagina_fb(c)
     ptk = pag['access_token']
     base = f"{c['base']}/{VER}/{pag['id']}"
     url = lambda a: f"{c['url']}/{a}"
@@ -492,6 +513,8 @@ if __name__ == '__main__':
         renovar_token()
     elif a[0] == '--revisar':
         revisar()
+    elif a[0] == '--portada-fb':
+        portada_fb(a[1])
     elif a[0] == '--tiktok-url':
         print(tiktok_url(a[1] if len(a) > 1 else os.environ.get('TIKTOK_CLIENT_KEY', '')))
     elif a[0] == '--tiktok-canjear':

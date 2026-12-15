@@ -1,0 +1,26 @@
+# La Yapa · pone la foto de portada de la página de Facebook (perfil/portada-facebook.png).
+# Actions → Poner portada de Facebook → Run workflow. No publica nada en el muro.
+name: Poner portada de Facebook
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portada:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ vars.IG_USER_ID }}
+      IG_USUARIO: ${{ vars.IG_USUARIO || 'layapausiv' }}
+      FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Poner portada
+        run: python layapa_redes.py --portada-fb "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/perfil/portada-facebook.png"
