@@ -36,6 +36,7 @@ jobs:
       PUBLIC_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
       AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
       AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+      MUSICA: 'no'  # sin música: en una historia no hay dónde dar el crédito que pide la licencia
       GRUPO: ${{ github.event.inputs.grupo }}
       MODO: ${{ github.event.inputs.modo }}
     steps:
