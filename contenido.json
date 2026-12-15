@@ -1,0 +1,745 @@
+{
+  "zona_horaria": "America/Santiago",
+  "publicaciones": [
+    {
+      "id": "r01-que-es-la-yapa",
+      "tipo": "reel",
+      "fecha": "2026-12-21",
+      "hora": "20:00",
+      "aprobado": false,
+      "redes": [
+        "instagram",
+        "facebook",
+        "tiktok"
+      ],
+      "tema": "Qué es La Yapa (lanzamiento)",
+      "escenas": [
+        {
+          "tipo": "gancho",
+          "titulo": "¿Tu cliente *vuelve* o se va al local de al lado?",
+          "voz": "¿Tu cliente vuelve, o se va al local de al lado?"
+        },
+        {
+          "tipo": "texto",
+          "titulo": "La yapa es ese *extra* que hace volver.",
+          "texto": "En Chile siempre fue así: el almacenero que te daba algo más.",
+          "voz": "En Chile siempre lo supimos: la yapa es ese extra que hace que el cliente vuelva."
+        },
+        {
+          "tipo": "tarjeta",
+          "titulo": "Ahora en una *tarjeta digital*",
+          "club": "Club de tu café",
+          "negocio": "Tu café",
+          "desde": 2,
+          "puntos": 7,
+          "total": 8,
+          "premio": "Al 8° café, el siguiente va por la casa",
+          "voz": "La Yapa la convierte en una tarjeta de puntos digital para tu local."
+        },
+        {
+          "tipo": "pasos",
+          "titulo": "Así de *simple*",
+          "pasos": [
+            "Acerca el celular al sticker o escanea el QR",
+            "Suma su punto, sin descargar ninguna app",
+            "Canjea su yapa con un código"
+          ],
+          "voz": "Tu cliente acerca el celular al sticker o escanea el QR, suma su punto sin descargar nada, y canjea su yapa con un código."
+        },
+        {
+          "tipo": "cierre",
+          "voz": "La Yapa, hecha en Chile para el comercio de barrio. Mira la demo en layapa punto ce ele."
+        }
+      ],
+      "texto": "La yapa siempre fue el secreto del comercio de barrio: ese extra que hace volver. 🧡\n\nCon La Yapa tus clientes suman puntos acercando el celular a un sticker o escaneando un QR. Sin app y sin tarjeta de cartón.\n\nMira la demo en layapa.cl (link en la bio).\n\n#comerciodebarrio #pymechile #emprendimientochile #fidelizacion #layapa"
+    },
+    {
+      "id": "h01-tip-premio-cerca",
+      "tipo": "historia",
+      "fecha": "2026-12-22",
+      "hora": "10:00",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "tema": "Tip: premio alcanzable",
+      "escenas": [
+        {
+          "tipo": "texto",
+          "etiqueta": "Tip de la semana",
+          "titulo": "El premio tiene que sentirse *cerca*.",
+          "texto": "Una tarjeta corta se ve alcanzable. Una muy larga se abandona antes de llegar."
+        }
+      ]
+    },
+    {
+      "id": "c01-como-funciona",
+      "tipo": "carrusel",
+      "fecha": "2026-12-23",
+      "hora": "12:30",
+      "aprobado": false,
+      "redes": [
+        "instagram",
+        "facebook"
+      ],
+      "tema": "Cómo funciona en 3 pasos",
+      "escenas": [
+        {
+          "tipo": "gancho",
+          "titulo": "Cómo funciona *La Yapa* en 3 pasos",
+          "texto": "Desliza para ver más"
+        },
+        {
+          "tipo": "texto",
+          "etiqueta": "Paso 1",
+          "titulo": "Pones el sticker o el *QR* en tu mesón.",
+          "texto": "Sticker NFC o código QR, como prefieras."
+        },
+        {
+          "tipo": "tarjeta",
+          "etiqueta": "Paso 2",
+          "titulo": "Tu cliente suma con su *celular*.",
+          "club": "Club de tu panadería",
+          "negocio": "Tu panadería",
+          "puntos": 5,
+          "total": 8,
+          "premio": "Al 8° pan amasado, uno de regalo",
+          "texto": "Su tarjeta vive en una página web. No descarga ninguna app."
+        },
+        {
+          "tipo": "texto",
+          "etiqueta": "Paso 3",
+          "titulo": "Canjea su *yapa* con un código.",
+          "texto": "El código vence, así nadie lo reutiliza."
+        },
+        {
+          "tipo": "cierre"
+        }
+      ],
+      "texto": "Así funciona La Yapa, en 3 pasos:\n\n1️⃣ Pones el sticker NFC o el QR en tu mesón.\n2️⃣ Tu cliente suma su punto con el celular, sin descargar ninguna app.\n3️⃣ Cuando completa la tarjeta, canjea su yapa con un código que vence.\n\nMira la demo en layapa.cl (link en la bio).\n\n#comerciodebarrio #pymechile #emprendimientochile #fidelizacion #layapa"
+    },
+    {
+      "id": "h02-pregunta-carton",
+      "tipo": "historia",
+      "fecha": "2026-12-24",
+      "hora": "10:00",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "tema": "Pregunta: tarjeta de cartón",
+      "escenas": [
+        {
+          "tipo": "texto",
+          "etiqueta": "Pregunta",
+          "titulo": "¿Tus clientes usan tarjeta de *cartón*?",
+          "texto": "Respóndenos por mensaje: ¿te funciona o se pierde?"
+        }
+      ]
+    },
+    {
+      "id": "r02-diciembre-enero",
+      "tipo": "reel",
+      "fecha": "2026-12-26",
+      "hora": "20:00",
+      "aprobado": false,
+      "redes": [
+        "instagram",
+        "facebook",
+        "tiktok"
+      ],
+      "tema": "Clientes nuevos de diciembre: ¿vuelven en enero?",
+      "escenas": [
+        {
+          "tipo": "gancho",
+          "titulo": "Diciembre te trajo clientes *nuevos*.",
+          "voz": "Diciembre te trajo clientes nuevos."
+        },
+        {
+          "tipo": "texto",
+          "titulo": "¿Cuántos *vuelven* en enero?",
+          "texto": "Muchos solo pasaron una vez. Sin una razón para volver, es fácil que no vuelvan.",
+          "voz": "La pregunta es cuántos vuelven en enero. Sin una razón para volver, es fácil que no lo hagan."
+        },
+        {
+          "tipo": "tarjeta",
+          "titulo": "Dales esa *razón*",
+          "club": "Club de tu heladería",
+          "negocio": "Tu heladería",
+          "desde": 0,
+          "puntos": 1,
+          "total": 6,
+          "premio": "Al 6° helado, uno doble de regalo",
+          "voz": "Que se lleven su primer punto hoy, y que en enero vuelvan a completar la tarjeta."
+        },
+        {
+          "tipo": "cierre",
+          "voz": "La Yapa, hecha en Chile para el comercio de barrio. Mira la demo en layapa punto ce ele."
+        }
+      ],
+      "texto": "Diciembre trae caras nuevas a tu local. La pregunta es cuántas vuelven en enero. 🤔\n\nDales una razón: que hoy se lleven su primer punto y en enero vuelvan a completar la tarjeta.\n\nMira la demo en layapa.cl (link en la bio).\n\n#comerciodebarrio #pymechile #emprendimientochile #fidelizacion #layapa"
+    },
+    {
+      "id": "h03-reel-r01",
+      "tipo": "historia",
+      "fecha": "2026-12-26",
+      "hora": "11:00",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "tema": "Reel de la semana en historias",
+      "de": "r01-que-es-la-yapa"
+    },
+    {
+      "id": "r03-adios-carton",
+      "tipo": "reel",
+      "fecha": "2026-12-28",
+      "hora": "20:00",
+      "aprobado": false,
+      "redes": [
+        "instagram",
+        "facebook",
+        "tiktok"
+      ],
+      "tema": "Adiós a la tarjeta de cartón",
+      "escenas": [
+        {
+          "tipo": "gancho",
+          "titulo": "La tarjeta de *cartón* se pierde.",
+          "voz": "La tarjeta de cartón se pierde, se moja y se queda olvidada en otra billetera."
+        },
+        {
+          "tipo": "texto",
+          "titulo": "Y el timbre se *copia*.",
+          "texto": "Cualquiera puede llenar una tarjeta de cartón en su casa.",
+          "voz": "Y el timbre se copia: cualquiera la llena en su casa."
+        },
+        {
+          "tipo": "chips",
+          "titulo": "Con *La Yapa*",
+          "chips": [
+            "Sin app",
+            "Tarjeta en el celular",
+            "Sticker NFC o QR",
+            "Cero cartón"
+          ],
+          "voz": "Con La Yapa la tarjeta vive en el celular de tu cliente. Sin descargar app: acerca el teléfono al sticker o escanea el QR."
+        },
+        {
+          "tipo": "cierre",
+          "voz": "La Yapa, hecha en Chile para el comercio de barrio. Mira la demo en layapa punto ce ele."
+        }
+      ],
+      "texto": "La tarjeta de cartón se pierde, se moja y el timbre se copia. 🙃\n\nCon La Yapa la tarjeta vive en el celular de tu cliente, sin descargar ninguna app.\n\nMira la demo en layapa.cl (link en la bio).\n\n#comerciodebarrio #pymechile #emprendimientochile #fidelizacion #layapa"
+    },
+    {
+      "id": "h04-tip-nombre-premio",
+      "tipo": "historia",
+      "fecha": "2026-12-29",
+      "hora": "10:00",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "tema": "Tip: nombra el premio",
+      "escenas": [
+        {
+          "tipo": "texto",
+          "etiqueta": "Tip de la semana",
+          "titulo": "Que el premio se *entienda*.",
+          "texto": "\"Al 8° café, el siguiente va por la casa\" se entiende mejor que \"100 puntos\"."
+        }
+      ]
+    },
+    {
+      "id": "c02-premios-por-rubro",
+      "tipo": "carrusel",
+      "fecha": "2026-12-30",
+      "hora": "12:30",
+      "aprobado": false,
+      "redes": [
+        "instagram",
+        "facebook"
+      ],
+      "tema": "Premios que hacen volver, por rubro",
+      "escenas": [
+        {
+          "tipo": "gancho",
+          "titulo": "Ideas de *yapa* para tu rubro",
+          "texto": "Guárdalo para armar tu tarjeta"
+        },
+        {
+          "tipo": "chips",
+          "etiqueta": "Cafés",
+          "titulo": "Para *cafés*",
+          "chips": [
+            "Café de regalo",
+            "Upgrade de tamaño",
+            "Galleta de la casa"
+          ]
+        },
+        {
+          "tipo": "chips",
+          "etiqueta": "Panaderías",
+          "titulo": "Para *panaderías*",
+          "chips": [
+            "Medio kilo de pan",
+            "Pastel de regalo",
+            "Empanada de la casa"
+          ]
+        },
+        {
+          "tipo": "chips",
+          "etiqueta": "Almacenes",
+          "titulo": "Para *almacenes*",
+          "chips": [
+            "Bebida de regalo",
+            "Helado de regalo",
+            "Descuento en tu próxima compra"
+          ]
+        },
+        {
+          "tipo": "chips",
+          "etiqueta": "Peluquerías y barberías",
+          "titulo": "Para *peluquerías*",
+          "chips": [
+            "Lavado de regalo",
+            "Perfilado de barba",
+            "Corte a mitad de precio"
+          ]
+        },
+        {
+          "tipo": "cierre",
+          "texto": "Tip: que el premio se sienta, pero que no te duela."
+        }
+      ],
+      "texto": "Ideas de yapa para tu rubro ☕🥖🛒💈\n\nUn buen premio se siente para tu cliente y no le duele a tu caja. Guarda este post para cuando armes tu tarjeta.\n\n¿Qué yapa das tú? Cuéntanos en los comentarios.\n\n#comerciodebarrio #pymechile #emprendimientochile #fidelizacion #layapa"
+    },
+    {
+      "id": "h05-pregunta-yapa-enero",
+      "tipo": "historia",
+      "fecha": "2026-12-31",
+      "hora": "10:00",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "tema": "Pregunta: qué yapa darías en enero",
+      "escenas": [
+        {
+          "tipo": "texto",
+          "etiqueta": "Pregunta",
+          "titulo": "¿Qué *yapa* le darías a tus clientes en enero?",
+          "texto": "Cuéntanos por mensaje y te ayudamos a armarla."
+        }
+      ]
+    },
+    {
+      "id": "r04-a-prueba-de-vivos",
+      "tipo": "reel",
+      "fecha": "2027-01-02",
+      "hora": "20:00",
+      "aprobado": false,
+      "redes": [
+        "instagram",
+        "facebook",
+        "tiktok"
+      ],
+      "tema": "A prueba de vivos",
+      "escenas": [
+        {
+          "tipo": "gancho",
+          "titulo": "¿Y si alguien se pasa de *vivo*?",
+          "voz": "¿Y si alguien escanea diez veces seguidas para llenar la tarjeta?"
+        },
+        {
+          "tipo": "pasos",
+          "titulo": "La Yapa viene *a prueba de vivos*",
+          "pasos": [
+            "Solo suma en tu horario de atención",
+            "Pausa entre visitas y tope diario",
+            "Sticker NFC NTAG 424 con verificación segura",
+            "Los canjes vencen"
+          ],
+          "voz": "La Yapa solo suma en tu horario, pide una pausa entre visitas y tiene un tope diario. El sticker NFC usa chips NTAG cuatro dos cuatro, y los canjes vencen."
+        },
+        {
+          "tipo": "cierre",
+          "voz": "La Yapa, hecha en Chile para el comercio de barrio. Mira la demo en layapa punto ce ele."
+        }
+      ],
+      "texto": "¿Y si alguien escanea diez veces seguidas? 😏\n\nLa Yapa viene a prueba de vivos:\n• Solo suma en tu horario de atención\n• Pausa entre visitas y tope diario\n• Sticker NFC NTAG 424 con verificación segura\n• Los canjes vencen\n\nMira la demo en layapa.cl (link en la bio).\n\n#comerciodebarrio #pymechile #emprendimientochile #fidelizacion #layapa"
+    },
+    {
+      "id": "h06-reel-r03",
+      "tipo": "historia",
+      "fecha": "2027-01-02",
+      "hora": "11:00",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "tema": "Reel de la semana en historias",
+      "de": "r03-adios-carton"
+    },
+    {
+      "id": "r05-para-cafes",
+      "tipo": "reel",
+      "fecha": "2027-01-04",
+      "hora": "20:00",
+      "aprobado": false,
+      "redes": [
+        "instagram",
+        "facebook",
+        "tiktok"
+      ],
+      "tema": "Para cafés",
+      "escenas": [
+        {
+          "tipo": "gancho",
+          "titulo": "¿Tienes un *café*?",
+          "voz": "Si tienes un café, esto es para ti."
+        },
+        {
+          "tipo": "tarjeta",
+          "club": "Club de tu café",
+          "negocio": "Tu café",
+          "desde": 3,
+          "puntos": 7,
+          "total": 8,
+          "premio": "Al 8° café, el siguiente va por la casa",
+          "titulo": "Cada café suma *un punto*",
+          "voz": "Cada café suma un punto. Al completar la tarjeta, tu cliente se lleva su yapa."
+        },
+        {
+          "tipo": "chips",
+          "titulo": "Ideas de *yapa* para cafés",
+          "chips": [
+            "Café de regalo",
+            "Upgrade de tamaño",
+            "Galleta de la casa"
+          ],
+          "voz": "Un café de regalo, un upgrade de tamaño o una galleta de la casa. Tú eliges."
+        },
+        {
+          "tipo": "cierre",
+          "voz": "La Yapa, hecha en Chile para el comercio de barrio. Mira la demo en layapa punto ce ele."
+        }
+      ],
+      "texto": "Si tienes un café, esto es para ti ☕\n\nCada café suma un punto en la tarjeta digital de tu cliente. Al completarla, se lleva su yapa: un café de regalo, un upgrade o lo que tú elijas.\n\nMira la demo en layapa.cl (link en la bio).\n\n#comerciodebarrio #pymechile #emprendimientochile #fidelizacion #layapa"
+    },
+    {
+      "id": "h07-tip-equipo",
+      "tipo": "historia",
+      "fecha": "2027-01-05",
+      "hora": "10:00",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "tema": "Tip: cuéntale a tu equipo",
+      "escenas": [
+        {
+          "tipo": "texto",
+          "etiqueta": "Tip de la semana",
+          "titulo": "Cuéntale a tu *equipo*.",
+          "texto": "Si quien atiende no ofrece sumar el punto, nadie lo hace. Un \"acerca tu celular aquí\" basta."
+        }
+      ]
+    },
+    {
+      "id": "c03-errores-comunes",
+      "tipo": "carrusel",
+      "fecha": "2027-01-06",
+      "hora": "12:30",
+      "aprobado": false,
+      "redes": [
+        "instagram",
+        "facebook"
+      ],
+      "tema": "Errores comunes en un programa de puntos",
+      "escenas": [
+        {
+          "tipo": "gancho",
+          "titulo": "4 errores que matan un *programa de puntos*",
+          "texto": "Desliza para ver más"
+        },
+        {
+          "tipo": "texto",
+          "etiqueta": "Error 1",
+          "titulo": "Pedir *demasiado*.",
+          "texto": "Si el premio está muy lejos, nadie llega."
+        },
+        {
+          "tipo": "texto",
+          "etiqueta": "Error 2",
+          "titulo": "Un premio que *no se siente*.",
+          "texto": "Si al cliente le da lo mismo, no vuelve por él."
+        },
+        {
+          "tipo": "texto",
+          "etiqueta": "Error 3",
+          "titulo": "Pedir que descarguen una *app*.",
+          "texto": "Cada paso extra es un cliente menos que se suma."
+        },
+        {
+          "tipo": "texto",
+          "etiqueta": "Error 4",
+          "titulo": "No *medir*.",
+          "texto": "Si no sabes cuántos clientes vuelven, no sabes si funciona."
+        },
+        {
+          "tipo": "cierre"
+        }
+      ],
+      "texto": "4 errores que matan un programa de puntos 👇\n\n1. Pedir demasiado\n2. Un premio que no se siente\n3. Pedir que descarguen una app\n4. No medir\n\n¿Cuál has visto más? Cuéntanos en los comentarios.\n\n#comerciodebarrio #pymechile #emprendimientochile #fidelizacion #layapa"
+    },
+    {
+      "id": "h08-pregunta-cuantos-vuelven",
+      "tipo": "historia",
+      "fecha": "2027-01-07",
+      "hora": "10:00",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "tema": "Pregunta: cuántos clientes vuelven",
+      "escenas": [
+        {
+          "tipo": "texto",
+          "etiqueta": "Pregunta",
+          "titulo": "¿Cuántos de tus clientes *vuelven*?",
+          "texto": "¿Lo sabes o lo calculas al ojo? Respóndenos por mensaje."
+        }
+      ]
+    },
+    {
+      "id": "r06-resenas-google",
+      "tipo": "reel",
+      "fecha": "2027-01-08",
+      "hora": "20:00",
+      "aprobado": false,
+      "redes": [
+        "instagram",
+        "facebook",
+        "tiktok"
+      ],
+      "tema": "Reseñas en Google sin trampas",
+      "escenas": [
+        {
+          "tipo": "gancho",
+          "titulo": "Más reseñas en *Google*, sin trampas.",
+          "voz": "¿Quieres más reseñas en Google, sin hacer trampa?"
+        },
+        {
+          "tipo": "texto",
+          "titulo": "Nunca a cambio de *puntos*.",
+          "texto": "Google no permite premiar reseñas. La Yapa invita a opinar sin dar nada a cambio.",
+          "voz": "Google no permite premiar reseñas. Por eso La Yapa invita a opinar, sin dar nada a cambio."
+        },
+        {
+          "tipo": "pasos",
+          "titulo": "Así *funciona*",
+          "pasos": [
+            "Tu cliente suma su punto como siempre",
+            "La Yapa lo invita a opinar en Google",
+            "Opina si quiere: no gana nada extra"
+          ],
+          "voz": "Tu cliente suma su punto como siempre, La Yapa lo invita a dejar su opinión, y él decide si opina."
+        },
+        {
+          "tipo": "cierre",
+          "voz": "La Yapa, hecha en Chile para el comercio de barrio. Mira la demo en layapa punto ce ele."
+        }
+      ],
+      "texto": "¿Más reseñas en Google sin hacer trampa? ⭐\n\nGoogle no permite premiar reseñas, así que La Yapa invita a opinar sin dar nada a cambio. Tu cliente decide si opina.\n\nMira la demo en layapa.cl (link en la bio).\n\n#comerciodebarrio #pymechile #emprendimientochile #fidelizacion #layapa"
+    },
+    {
+      "id": "h09-reel-r05",
+      "tipo": "historia",
+      "fecha": "2027-01-09",
+      "hora": "11:00",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "tema": "Reel de la semana en historias",
+      "de": "r05-para-cafes"
+    },
+    {
+      "id": "r07-para-almacenes",
+      "tipo": "reel",
+      "fecha": "2027-01-11",
+      "hora": "20:00",
+      "aprobado": false,
+      "redes": [
+        "instagram",
+        "facebook",
+        "tiktok"
+      ],
+      "tema": "Para almacenes",
+      "escenas": [
+        {
+          "tipo": "gancho",
+          "titulo": "El *almacén* de la esquina también puede tener su club.",
+          "voz": "El almacén de la esquina también puede tener su club de clientes."
+        },
+        {
+          "tipo": "texto",
+          "titulo": "Tus vecinos ya te *prefieren*.",
+          "texto": "Dales una razón más para pasar a tu almacén y no al súper.",
+          "voz": "Tus vecinos ya te prefieren. Dales una razón más para pasar a tu almacén y no al súper."
+        },
+        {
+          "tipo": "tarjeta",
+          "club": "Club de tu almacén",
+          "negocio": "Tu almacén",
+          "desde": 4,
+          "puntos": 7,
+          "total": 8,
+          "premio": "A la 8° compra, una bebida de regalo",
+          "voz": "Cada compra suma un punto, y a la octava, una bebida de regalo."
+        },
+        {
+          "tipo": "cierre",
+          "voz": "La Yapa, hecha en Chile para el comercio de barrio. Mira la demo en layapa punto ce ele."
+        }
+      ],
+      "texto": "El almacén de la esquina también puede tener su club 🛒\n\nTus vecinos ya te prefieren. Con La Yapa, cada compra suma un punto y la yapa los trae de vuelta.\n\nMira la demo en layapa.cl (link en la bio).\n\n#comerciodebarrio #pymechile #emprendimientochile #fidelizacion #layapa"
+    },
+    {
+      "id": "h10-tip-celebra",
+      "tipo": "historia",
+      "fecha": "2027-01-12",
+      "hora": "10:00",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "tema": "Tip: celebra al que vuelve",
+      "escenas": [
+        {
+          "tipo": "texto",
+          "etiqueta": "Tip de la semana",
+          "titulo": "Celebra al cliente que *vuelve*.",
+          "texto": "Saludarlo y contarle cuánto le falta para su yapa también hace que vuelva."
+        }
+      ]
+    },
+    {
+      "id": "c04-que-mirar-cada-semana",
+      "tipo": "carrusel",
+      "fecha": "2027-01-13",
+      "hora": "12:30",
+      "aprobado": false,
+      "redes": [
+        "instagram",
+        "facebook"
+      ],
+      "tema": "Qué mirar cada semana",
+      "escenas": [
+        {
+          "tipo": "gancho",
+          "titulo": "3 preguntas para saber si tus clientes *vuelven*",
+          "texto": "Hazlas cada lunes"
+        },
+        {
+          "tipo": "texto",
+          "etiqueta": "Pregunta 1",
+          "titulo": "¿Cuántos clientes *volvieron* esta semana?",
+          "texto": "Más que las ventas del día, mira quién repite."
+        },
+        {
+          "tipo": "texto",
+          "etiqueta": "Pregunta 2",
+          "titulo": "¿Cuántos *canjearon* su yapa?",
+          "texto": "Si nadie canjea, el premio está muy lejos o no se entiende."
+        },
+        {
+          "tipo": "texto",
+          "etiqueta": "Pregunta 3",
+          "titulo": "¿Tu última promoción *movió* algo?",
+          "texto": "Compárala con un grupo que no la recibió."
+        },
+        {
+          "tipo": "cierre",
+          "texto": "En La Yapa lo ves en tu panel, en tiempo real."
+        }
+      ],
+      "texto": "3 preguntas para hacerte cada lunes 📊\n\n1. ¿Cuántos clientes volvieron esta semana?\n2. ¿Cuántos canjearon su yapa?\n3. ¿Tu última promoción movió algo?\n\nEn La Yapa lo ves en tu panel, en tiempo real.\n\n#comerciodebarrio #pymechile #emprendimientochile #fidelizacion #layapa"
+    },
+    {
+      "id": "h11-pregunta-rubro",
+      "tipo": "historia",
+      "fecha": "2027-01-14",
+      "hora": "10:00",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "tema": "Pregunta: qué rubro quieren ver",
+      "escenas": [
+        {
+          "tipo": "texto",
+          "etiqueta": "Pregunta",
+          "titulo": "¿Qué *rubro* quieres ver en el próximo reel?",
+          "texto": "Escríbenos por mensaje."
+        }
+      ]
+    },
+    {
+      "id": "r08-campanas-grupo-control",
+      "tipo": "reel",
+      "fecha": "2027-01-15",
+      "hora": "20:00",
+      "aprobado": false,
+      "redes": [
+        "instagram",
+        "facebook",
+        "tiktok"
+      ],
+      "tema": "Campañas con grupo de control",
+      "escenas": [
+        {
+          "tipo": "gancho",
+          "titulo": "¿Tu promoción *funcionó* o fue suerte?",
+          "voz": "¿Tu promoción funcionó, o fue pura suerte?"
+        },
+        {
+          "tipo": "texto",
+          "titulo": "Mídelo con un *grupo de control*.",
+          "texto": "La campaña llega a una parte de tus clientes y otra parte queda como comparación.",
+          "voz": "Con La Yapa la campaña llega a una parte de tus clientes, y otra parte queda como comparación. Así ves la diferencia real."
+        },
+        {
+          "tipo": "chips",
+          "titulo": "Todo en tu *panel*, en tiempo real",
+          "chips": [
+            "Visitas",
+            "Canjes",
+            "Campañas"
+          ],
+          "voz": "Y lo ves todo en tu panel, en tiempo real."
+        },
+        {
+          "tipo": "cierre",
+          "voz": "La Yapa, hecha en Chile para el comercio de barrio. Mira la demo en layapa punto ce ele."
+        }
+      ],
+      "texto": "¿Tu promoción funcionó o fue suerte? 🎯\n\nLa Yapa mide tus campañas con un grupo de control: una parte de tus clientes recibe la campaña y otra queda como comparación. Así ves la diferencia real.\n\nMira la demo en layapa.cl (link en la bio).\n\n#comerciodebarrio #pymechile #emprendimientochile #fidelizacion #layapa"
+    },
+    {
+      "id": "h12-reel-r07",
+      "tipo": "historia",
+      "fecha": "2027-01-16",
+      "hora": "11:00",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "tema": "Reel de la semana en historias",
+      "de": "r07-para-almacenes"
+    }
+  ]
+}

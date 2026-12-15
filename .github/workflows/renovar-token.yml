@@ -1,0 +1,34 @@
+# La Yapa · renueva el token de Instagram cada semana (duran 60 días) y lo guarda en el secreto IG_ACCESS_TOKEN.
+# Requiere el secreto GH_PAT: un token de GitHub con permiso "Secrets: read and write" sobre este repo.
+name: Renovar token de Instagram
+
+on:
+  schedule:
+    - cron: '17 13 * * 1'   # lunes 10:17 Chile (verano)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  renovar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_TOKEN_NUEVO_ARCHIVO: /tmp/ig-token
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pedir token nuevo
+        run: python layapa_redes.py --renovar-token
+      - name: Guardar en el secreto IG_ACCESS_TOKEN
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          [ -n "$GH_TOKEN" ] || { echo "Falta el secreto GH_PAT"; exit 1; }
+          gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" < /tmp/ig-token
+          rm -f /tmp/ig-token
+          echo "Token de Instagram renovado ✅"

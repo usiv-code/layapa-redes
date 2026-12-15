@@ -1,0 +1,45 @@
+# La Yapa · conectar TikTok (una vez, o cuando venza al año).
+# 1) Abre https://<usuario>.github.io/<repo>/tiktok/?client_key=TU_CLIENT_KEY y autoriza con la cuenta de La Yapa.
+# 2) Copia el código que muestra la página y pégalo aquí: Actions → Conectar TikTok → Run workflow.
+# Requiere los secretos TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET y GH_PAT.
+name: Conectar TikTok
+
+on:
+  workflow_dispatch:
+    inputs:
+      codigo:
+        description: 'Código que muestra la página /tiktok/ después de autorizar (vence en 10 minutos)'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  conectar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      TIKTOK_REDIRECT_URI: ${{ vars.TIKTOK_REDIRECT_URI }}
+      PUBLIC_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+      TIKTOK_REFRESH_NUEVO_ARCHIVO: /tmp/tiktok-refresh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Canjear el código por un token de 1 año
+        env:
+          TIKTOK_CODE: ${{ inputs.codigo }}
+        run: |
+          echo "::add-mask::$TIKTOK_CODE"
+          python layapa_redes.py --tiktok-canjear
+      - name: Guardar en el secreto TIKTOK_REFRESH_TOKEN
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          [ -n "$GH_TOKEN" ] || { echo "Falta el secreto GH_PAT"; exit 1; }
+          gh secret set TIKTOK_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < /tmp/tiktok-refresh
+          rm -f /tmp/tiktok-refresh
+          echo "TikTok conectado ✅ Desde la próxima publicación, los reels también llegan a TikTok."

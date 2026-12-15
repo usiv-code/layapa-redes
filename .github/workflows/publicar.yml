@@ -1,0 +1,150 @@
+# La Yapa · publica en Instagram (Facebook lo comparte solo) y TikTok según contenido.json.
+# Cada 30 minutos revisa si toca un post APROBADO ("aprobado": true). Si GitHub llega más de
+# VENTANA_HORAS tarde (4 por defecto), no publica. Nada sin "aprobado": true sale nunca.
+name: Publicar
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+    inputs:
+      id:
+        description: 'Post de contenido.json (vacío = el que toque ahora)'
+        required: false
+        default: ''
+      modo:
+        description: 'prueba = solo genera los archivos (los dejas descargar en el resumen del flujo), no publica'
+        type: choice
+        default: 'prueba'
+        options: ['prueba', 'publicar']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: America/Santiago
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ vars.IG_USER_ID }}
+      PUBLIC_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+      VENTANA_HORAS: ${{ vars.VENTANA_HORAS || '4' }}
+      MODO: ${{ github.event.inputs.modo || 'publicar' }}
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+      TIKTOK_MODO: ${{ vars.TIKTOK_MODO || 'borrador' }}
+      TIKTOK_REDIRECT_URI: ${{ vars.TIKTOK_REDIRECT_URI }}
+      TIKTOK_REFRESH_NUEVO_ARCHIVO: /tmp/tiktok-refresh
+      AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+      AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: ¿Toca publicar?
+        id: toca
+        env:
+          ID_A_MANO: ${{ github.event.inputs.id }}
+        run: |
+          if [ -n "$ID_A_MANO" ]; then echo "id=$ID_A_MANO" >> "$GITHUB_OUTPUT"; echo "Elegido a mano: $ID_A_MANO"
+          else python layapa_redes.py --pendiente; fi
+
+      - name: Instalar ffmpeg y dependencias
+        if: steps.toca.outputs.id != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -r requirements.txt
+
+      - name: Generar reel, carrusel o historia
+        if: steps.toca.outputs.id != ''
+        run: python layapa_redes.py --generar "${{ steps.toca.outputs.id }}" medios
+
+      - name: Guardar la prueba para descargar (no publica)
+        if: steps.toca.outputs.id != '' && env.MODO == 'prueba'
+        uses: actions/upload-artifact@v4
+        with:
+          name: prueba-${{ steps.toca.outputs.id }}
+          path: |
+            medios/*.mp4
+            medios/*.jpg
+            medios/*.json
+          retention-days: 14
+
+      - name: Subir los archivos a la rama "medios" (GitHub Pages)
+        if: steps.toca.outputs.id != '' && env.MODO == 'publicar'
+        run: |
+          ID="${{ steps.toca.outputs.id }}"
+          rm -rf /tmp/medios && cp -r medios /tmp/medios && cp -r paginas /tmp/paginas
+          git config user.name "layapa-bot"; git config user.email "layapa-bot@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            if git ls-remote --exit-code origin medios > /dev/null; then git fetch -q origin medios && git switch -f -C medios origin/medios
+            else git switch --orphan medios && git rm -rf . --quiet || true; fi
+            cp -r /tmp/paginas/. .
+            touch .nojekyll
+            for f in /tmp/medios/$ID*.mp4 /tmp/medios/$ID*.jpg; do [ -f "$f" ] && cp "$f" .; done
+            git add -A . ':!medios' ':!__pycache__'
+            git commit -qm "Medios $ID" || true
+            git push -q origin medios && break
+            sleep 10
+          done
+          git switch -f -q main
+          for f in $(python -c "import json;print(' '.join(json.load(open('/tmp/medios/$ID.json'))['archivos']))"); do
+            u="$PUBLIC_URL/$f"
+            for j in $(seq 1 40); do [ "$(curl -s -o /dev/null -w '%{http_code}' "$u")" = 200 ] && break; sleep 15; done
+            echo "En línea: $u"
+          done
+
+      - name: Publicar
+        if: steps.toca.outputs.id != '' && env.MODO == 'publicar'
+        run: |
+          rm -rf medios && cp -r /tmp/medios medios
+          python layapa_redes.py --publicar "${{ steps.toca.outputs.id }}" medios
+
+      - name: Guardar el token nuevo de TikTok
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          [ -s /tmp/tiktok-refresh ] || exit 0
+          gh secret set TIKTOK_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < /tmp/tiktok-refresh && rm -f /tmp/tiktok-refresh
+
+      - name: Guardar el resultado y avisar por correo
+        if: always() && steps.toca.outputs.id != '' && env.MODO == 'publicar'
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          CORREO_AVISO: ${{ secrets.CORREO_AVISO }}
+        run: |
+          ID="${{ steps.toca.outputs.id }}"; F="medios/resultado-$ID.json"
+          [ -f "$F" ] || exit 0
+          cp "$F" /tmp/
+          for i in 1 2 3 4 5; do
+            git fetch -q origin medios && git switch -f -C medios origin/medios
+            cp "/tmp/resultado-$ID.json" . && git add "resultado-$ID.json"
+            git commit -qm "Resultado $ID" || true
+            git push -q origin medios && break
+            sleep 10
+          done
+          [ -n "$GMAIL_USER" ] && [ -n "$GMAIL_APP_PASSWORD" ] || exit 0
+          export PARA="${CORREO_AVISO:-$GMAIL_USER}"
+          python - "/tmp/resultado-$ID.json" <<'PY'
+          import json, os, sys
+          from email.message import EmailMessage
+          c = json.load(open(sys.argv[1]))['correo']
+          m = EmailMessage()
+          m['From'] = f"La Yapa <{os.environ['GMAIL_USER']}>"; m['To'] = os.environ['PARA']; m['Subject'] = c['asunto']
+          m.set_content(c['texto'])
+          open('/tmp/correo.eml', 'wb').write(bytes(m))
+          PY
+          curl -sS --ssl-reqd --url 'smtps://smtp.gmail.com:465' --user "$GMAIL_USER:$GMAIL_APP_PASSWORD" \
+            --mail-from "$GMAIL_USER" --mail-rcpt "$PARA" --upload-file /tmp/correo.eml && echo "Correo enviado"

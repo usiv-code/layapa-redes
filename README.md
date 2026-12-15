@@ -1,0 +1,63 @@
+# La Yapa · redes automáticas
+
+Publica en Instagram, Facebook y TikTok lo que está aprobado en `contenido.json`, igual que Marea:
+reels con voz chilena y música, carruseles e historias dibujados con la marca de layapa.cl.
+Todo gratis: GitHub Actions, GitHub Pages, voz de Edge (es-CL-CatalinaNeural) y música CC BY de Kevin MacLeod.
+
+## Cómo funciona
+
+1. `contenido.json` tiene cada post con fecha, hora, escenas, voz y texto. **Solo sale lo que tenga `"aprobado": true`.**
+2. Cada 30 minutos, el flujo **Publicar** revisa si toca algo aprobado (hora de Chile). Si GitHub llega más de 4 horas tarde, no publica.
+3. Dibuja el reel, carrusel o historia (`render.py` + `voz.py`) y lo sube a la rama `medios`, que GitHub Pages deja en línea.
+4. Lo publica en Instagram por la API oficial. Facebook lo recibe con "compartir automáticamente" de Instagram.
+5. Los reels también van a TikTok, a la bandeja de la app (modo borrador): ahí lo publicas con un toque y puedes ponerle música en tendencia.
+6. Guarda `resultado-<id>.json` en `medios` (así nunca publica dos veces) y avisa por correo.
+
+## Probar sin publicar
+
+Actions → **Publicar** → Run workflow → escribe el id (por ejemplo `r01-que-es-la-yapa`) y deja modo **prueba**.
+Al terminar, el video o las imágenes quedan para descargar al final del resumen del flujo. No se publica nada.
+
+En tu computador: `pip install -r requirements.txt` (y ffmpeg), luego `python layapa_redes.py --generar r01-que-es-la-yapa medios`.
+
+## Puesta en marcha (una vez)
+
+1. **Repositorio público** (GitHub Pages gratis necesita repo público). No hay nada secreto en el código: los tokens van como secretos.
+2. **GitHub Pages:** después de la primera publicación existe la rama `medios`. Settings → Pages → Deploy from a branch → `medios` / root.
+   Para que exista antes, corre una vez Publicar en modo publicar con un post de prueba, o crea la rama a mano con la carpeta `paginas/`.
+3. **Token de Instagram:** en developers.facebook.com, crea una app de tipo Empresa con el producto *Instagram* → *API setup with Instagram login*,
+   agrega @layapausiv y genera el token. Guárdalo como secreto `IG_ACCESS_TOKEN`. (Si prefieres, la misma app de Marea sirve: agregas @layapausiv como otra cuenta.)
+4. **Secreto `GH_PAT`:** token de GitHub (fine-grained) con permiso *Secrets: read and write* sobre este repo. Lo usa la renovación semanal del token.
+5. **Correo (opcional):** `GMAIL_USER` = layapausiv@gmail.com y `GMAIL_APP_PASSWORD` = una contraseña de aplicación de esa cuenta.
+6. **TikTok (opcional):** en developers.tiktok.com, una app con *Content Posting API* y los permisos `user.info.basic`, `video.upload`, `video.publish`.
+   Redirect URI: `https://<usuario>.github.io/<repo>/tiktok/`. Guarda `TIKTOK_CLIENT_KEY` y `TIKTOK_CLIENT_SECRET`, abre
+   `https://<usuario>.github.io/<repo>/tiktok/?client_key=TU_CLIENT_KEY`, autoriza con @layapausiv y corre **Conectar TikTok** con el código.
+   La app de TikTok de Marea también sirve si le agregas esa Redirect URI.
+
+Los secretos los pegas tú directo en GitHub (Settings → Secrets and variables → Actions). Nunca van en el código ni por chat.
+
+## Archivos
+
+| Archivo | Qué hace |
+|---|---|
+| `contenido.json` | Plan de publicaciones (4 semanas desde el 21-12-2026) |
+| `layapa_redes.py` | Decide qué toca, genera y publica (Instagram y TikTok), renueva el token |
+| `render.py` | Dibuja reels (1080×1920), carruseles (1080×1350) e historias con la marca |
+| `voz.py` | Voz (edge-tts, respaldo Azure gratis) y música con baja automática bajo la voz |
+| `assets/` | Fuente Plus Jakarta Sans (licencia OFL) |
+| `paginas/` | Página para conectar TikTok, publicada en la rama `medios` |
+| `.github/workflows/publicar.yml` | Cada 30 min: publica lo aprobado que toque |
+| `.github/workflows/renovar-token.yml` | Cada lunes: renueva el token de Instagram (dura 60 días) |
+| `.github/workflows/conectar-tiktok.yml` | Una vez al año: conecta TikTok |
+
+## Escenas disponibles en `contenido.json`
+
+`gancho` (frase grande), `texto` (título + texto), `tarjeta` (tarjeta de puntos animada), `pasos` (lista numerada),
+`chips` (etiquetas), `numero` (número grande + título) y `cierre` (logo + botón a la demo).
+Las palabras entre `*asteriscos*` salen en naranja. `"claro": true` usa fondo claro. `"voz"` es lo que dice la locutora.
+
+## Límites que conviene saber
+
+- La API de Instagram no pone encuestas, stickers de enlace ni música de su biblioteca. Las historias de pregunta piden respuesta por mensaje.
+- Si "compartir automáticamente en Facebook" no toma los posts hechos por API, se agrega la publicación directa en la página de Facebook.
+- GitHub a veces atrasa los flujos programados. Marea usa un reloj en Cloudflare para dispararlos a la hora; se puede copiar si hace falta.
