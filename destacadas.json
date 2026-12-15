@@ -1,0 +1,375 @@
+{
+  "_nota": "Historias para las destacadas del perfil de Instagram. No entran al calendario: se publican a mano con el flujo 'Historias para destacadas' y después se agrupan en la app.",
+  "destacadas": [
+    {
+      "grupo": "como-funciona",
+      "nombre": "Cómo funciona",
+      "portada": "destacada-como-funciona.png"
+    },
+    {
+      "grupo": "demo",
+      "nombre": "Demo",
+      "portada": "destacada-demo.png"
+    },
+    {
+      "grupo": "rubros",
+      "nombre": "Rubros",
+      "portada": "destacada-rubros.png"
+    },
+    {
+      "grupo": "preguntas",
+      "nombre": "Preguntas",
+      "portada": "destacada-preguntas.png"
+    }
+  ],
+  "historias": [
+    {
+      "id": "d-cf-1",
+      "tipo": "historia",
+      "grupo": "como-funciona",
+      "video": true,
+      "fecha": "2026-12-16",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "escenas": [
+        {
+          "tipo": "gancho",
+          "titulo": "Cómo funciona *La Yapa*",
+          "texto": "3 pasos, sin apps",
+          "voz": "Así funciona La Yapa, en tres pasos."
+        },
+        {
+          "tipo": "texto",
+          "etiqueta": "Paso 1",
+          "titulo": "Pones el sticker *NFC* o el QR en tu caja.",
+          "texto": "En la caja o en la mesa, donde tu cliente lo vea.",
+          "voz": "Uno: pones el sticker NFC o el código QR en tu caja, o en la mesa."
+        }
+      ]
+    },
+    {
+      "id": "d-cf-2",
+      "tipo": "historia",
+      "grupo": "como-funciona",
+      "video": true,
+      "fecha": "2026-12-17",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "escenas": [
+        {
+          "tipo": "tarjeta",
+          "etiqueta": "Paso 2",
+          "titulo": "Tu cliente acerca el celular y *suma*.",
+          "club": "Club de tu café",
+          "negocio": "Tu café",
+          "desde": 4,
+          "puntos": 5,
+          "total": 8,
+          "premio": "Al 8° café, uno de regalo",
+          "texto": "La primera vez deja su nombre y celular. Después suma con un toque.",
+          "voz": "Dos: tu cliente acerca el celular al sticker, o escanea el QR, y suma su punto. La primera vez deja su nombre y celular. Después, suma con un toque."
+        }
+      ]
+    },
+    {
+      "id": "d-cf-3",
+      "tipo": "historia",
+      "grupo": "como-funciona",
+      "video": true,
+      "fecha": "2026-12-18",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "escenas": [
+        {
+          "tipo": "texto",
+          "etiqueta": "Paso 3",
+          "titulo": "Canjea su *yapa* con un código.",
+          "texto": "Tu equipo lo valida en el panel. Si no se usa, vence.",
+          "voz": "Tres: cuando completa la tarjeta, elige su premio y muestra un código. Tu equipo lo valida en el panel, y si no se usa, vence."
+        },
+        {
+          "tipo": "cierre",
+          "voz": "Mira la demo en layapa punto ce ele."
+        }
+      ]
+    },
+    {
+      "id": "d-demo-1",
+      "tipo": "historia",
+      "grupo": "demo",
+      "video": true,
+      "fecha": "2026-12-19",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "escenas": [
+        {
+          "tipo": "tarjeta",
+          "etiqueta": "Demo",
+          "titulo": "Así ve su tarjeta tu *cliente*",
+          "club": "Club Don Lucho",
+          "negocio": "Café Don Lucho",
+          "desde": 5,
+          "puntos": 7,
+          "total": 8,
+          "premio": "¡Te falta 1 para tu café de grano!",
+          "texto": "Una página web con sus puntos, premios e historial. Sin descargar nada.",
+          "voz": "Así ve su tarjeta tu cliente: una página web con sus puntos, sus premios y su historial. Sin descargar ninguna app."
+        }
+      ]
+    },
+    {
+      "id": "d-demo-2",
+      "tipo": "historia",
+      "grupo": "demo",
+      "video": true,
+      "fecha": "2026-12-20",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "escenas": [
+        {
+          "tipo": "chips",
+          "etiqueta": "Demo",
+          "titulo": "Tu *panel* en tiempo real",
+          "chips": [
+            "Visitas",
+            "Clientes nuevos",
+            "Tasa de retorno",
+            "Encuestas",
+            "Clics hacia Google",
+            "Sucursales"
+          ],
+          "voz": "Y tú ves todo en tu panel, en tiempo real: visitas, clientes nuevos, cuántos vuelven, encuestas y clics hacia Google."
+        }
+      ]
+    },
+    {
+      "id": "d-demo-3",
+      "tipo": "historia",
+      "grupo": "demo",
+      "video": true,
+      "fecha": "2026-12-21",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "escenas": [
+        {
+          "tipo": "pasos",
+          "etiqueta": "Demo",
+          "titulo": "Viene *a prueba de vivos*",
+          "pasos": [
+            "Solo suma en tu horario de atención",
+            "Pausa entre visitas y tope diario",
+            "Los canjes vencen"
+          ],
+          "voz": "Y viene a prueba de vivos: solo suma en tu horario de atención, pide una pausa entre visitas, tiene un tope diario, y los canjes vencen."
+        },
+        {
+          "tipo": "cierre",
+          "voz": "Mira la demo en layapa punto ce ele."
+        }
+      ]
+    },
+    {
+      "id": "d-rubro-cafe",
+      "tipo": "historia",
+      "grupo": "rubros",
+      "video": false,
+      "fecha": "2026-12-16",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "escenas": [
+        {
+          "tipo": "tarjeta",
+          "etiqueta": "Cafés",
+          "titulo": "Para *cafés*",
+          "club": "Club de tu café",
+          "negocio": "Tu café",
+          "puntos": 7,
+          "total": 8,
+          "premio": "Al 8° café, uno de regalo",
+          "texto": "Otras ideas: upgrade de tamaño o galleta de la casa."
+        }
+      ]
+    },
+    {
+      "id": "d-rubro-panaderia",
+      "tipo": "historia",
+      "grupo": "rubros",
+      "video": false,
+      "fecha": "2026-12-16",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "escenas": [
+        {
+          "tipo": "tarjeta",
+          "etiqueta": "Panaderías",
+          "titulo": "Para *panaderías*",
+          "club": "Club de tu panadería",
+          "negocio": "Tu panadería",
+          "puntos": 7,
+          "total": 8,
+          "premio": "A la 8° compra, medio kilo de pan de regalo",
+          "texto": "Otras ideas: un pastel o una empanada de la casa."
+        }
+      ]
+    },
+    {
+      "id": "d-rubro-almacen",
+      "tipo": "historia",
+      "grupo": "rubros",
+      "video": false,
+      "fecha": "2026-12-16",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "escenas": [
+        {
+          "tipo": "tarjeta",
+          "etiqueta": "Almacenes",
+          "titulo": "Para *almacenes*",
+          "club": "Club de tu almacén",
+          "negocio": "Tu almacén",
+          "puntos": 9,
+          "total": 10,
+          "premio": "A la 10° compra, una bebida de regalo",
+          "texto": "Otras ideas: un helado o un descuento en la próxima compra."
+        }
+      ]
+    },
+    {
+      "id": "d-rubro-peluqueria",
+      "tipo": "historia",
+      "grupo": "rubros",
+      "video": false,
+      "fecha": "2026-12-16",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "escenas": [
+        {
+          "tipo": "tarjeta",
+          "etiqueta": "Peluquerías y barberías",
+          "titulo": "Para *peluquerías*",
+          "club": "Club de tu barbería",
+          "negocio": "Tu barbería",
+          "puntos": 5,
+          "total": 6,
+          "premio": "Al 6° corte, lavado de regalo",
+          "texto": "Otras ideas: perfilado de barba o corte a mitad de precio."
+        }
+      ]
+    },
+    {
+      "id": "d-faq-app",
+      "tipo": "historia",
+      "grupo": "preguntas",
+      "video": false,
+      "fecha": "2026-12-16",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "escenas": [
+        {
+          "tipo": "texto",
+          "etiqueta": "Preguntas",
+          "titulo": "¿Tus clientes tienen que bajar una *app*?",
+          "texto": "No. Su tarjeta es una página web que funciona en cualquier celular."
+        }
+      ]
+    },
+    {
+      "id": "d-faq-vivos",
+      "tipo": "historia",
+      "grupo": "preguntas",
+      "video": false,
+      "fecha": "2026-12-16",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "escenas": [
+        {
+          "tipo": "texto",
+          "etiqueta": "Preguntas",
+          "titulo": "¿Y si alguien escanea diez *veces*?",
+          "texto": "Solo suma en tu horario, con pausa entre visitas y tope diario. Y los canjes vencen."
+        }
+      ]
+    },
+    {
+      "id": "d-faq-nfc",
+      "tipo": "historia",
+      "grupo": "preguntas",
+      "video": false,
+      "fecha": "2026-12-16",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "escenas": [
+        {
+          "tipo": "texto",
+          "etiqueta": "Preguntas",
+          "titulo": "¿Necesito *NFC* sí o sí?",
+          "texto": "No. Puedes usar el sticker NFC o el código QR, como prefieras."
+        }
+      ]
+    },
+    {
+      "id": "d-faq-resenas",
+      "tipo": "historia",
+      "grupo": "preguntas",
+      "video": false,
+      "fecha": "2026-12-16",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "escenas": [
+        {
+          "tipo": "texto",
+          "etiqueta": "Preguntas",
+          "titulo": "¿Se premian las *reseñas* de Google?",
+          "texto": "No. La Yapa invita a todos por igual a opinar en Google, nunca a cambio de puntos o premios."
+        }
+      ]
+    },
+    {
+      "id": "d-faq-empezar",
+      "tipo": "historia",
+      "grupo": "preguntas",
+      "video": false,
+      "fecha": "2026-12-16",
+      "aprobado": false,
+      "redes": [
+        "instagram"
+      ],
+      "escenas": [
+        {
+          "tipo": "texto",
+          "etiqueta": "Preguntas",
+          "titulo": "¿Cómo *empiezo*?",
+          "texto": "Crea tu cuenta en layapa.cl o escríbenos por mensaje."
+        }
+      ]
+    }
+  ]
+}

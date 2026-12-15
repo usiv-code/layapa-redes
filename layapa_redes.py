@@ -40,11 +40,19 @@ def contenido():
         return json.load(f)['publicaciones']
 
 
+def destacadas():
+    ruta = os.path.join(DIR, 'destacadas.json')
+    if not os.path.exists(ruta):
+        return []
+    with open(ruta, encoding='utf-8') as f:
+        return json.load(f)['historias']
+
+
 def post(id_):
-    for p in contenido():
+    for p in contenido() + destacadas():
         if p['id'] == id_:
             return p
-    raise SystemExit(f'No existe el post "{id_}" en contenido.json')
+    raise SystemExit(f'No existe el post "{id_}" en contenido.json ni en destacadas.json')
 
 
 def huella(texto):
@@ -105,7 +113,7 @@ def generar(id_, carpeta):
     p = post(id_)
     os.makedirs(carpeta, exist_ok=True)
     info = {'id': id_, 'tipo': p['tipo']}
-    if p['tipo'] == 'reel':
+    if p['tipo'] == 'reel' or (p['tipo'] == 'historia' and p.get('video')):
         tmp = os.path.join(carpeta, f'{id_}-tmp')
         os.makedirs(tmp, exist_ok=True)
         escenas = p['escenas']
@@ -119,10 +127,13 @@ def generar(id_, carpeta):
                 pistas.append(dict(v, t=t + 0.3))
             t += d
         mus = voz.musica(p['fecha'], log)
-        archivo = f'{id_}-reel.mp4'
+        archivo = f'{id_}-reel.mp4' if p['tipo'] == 'reel' else f'{id_}-historia.mp4'
         voz.mezclar(mudo, os.path.join(carpeta, archivo), pistas, mus, log)
-        info.update(archivos=[archivo], texto=texto_post(p, mus and mus['tema']))
-        render.imagenes(escenas[:1], carpeta, f'{id_}-portada', 1080, 1920)
+        if p['tipo'] == 'reel':
+            info.update(archivos=[archivo], texto=texto_post(p, mus and mus['tema']))
+            render.imagenes(escenas[:1], carpeta, f'{id_}-portada', 1080, 1920)
+        else:
+            info.update(archivos=[archivo])
     elif p['tipo'] == 'carrusel':
         info.update(archivos=render.imagenes(p['escenas'], carpeta, id_), texto=texto_post(p))
     elif p['tipo'] == 'historia':

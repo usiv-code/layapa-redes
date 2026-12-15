@@ -84,3 +84,10 @@ Igual que Marea: al publicar llega un correo con los enlaces y, en los reels, el
 
 1. Entra a myaccount.google.com con **layapausiv@gmail.com**, activa la **Verificación en 2 pasos** y en **myaccount.google.com/apppasswords** crea una contraseña de aplicación *La Yapa GitHub*.
 2. En GitHub → layapa-redes → Settings → Secrets and variables → Actions, crea los secretos `GMAIL_USER` = `layapausiv@gmail.com`, `GMAIL_APP_PASSWORD` = las 16 letras sin espacios, y `CORREO_AVISO` = el correo donde quieres recibirlo.
+
+## Historias destacadas del perfil
+
+Instagram **no permite crear destacadas por API**. Por eso se arman en dos partes:
+
+1. **GitHub publica las historias.** Están en `destacadas.json` (4 grupos: Cómo funciona y Demo como videos con voz; Rubros y Preguntas como imágenes). Ve a **Actions → Historias para destacadas → Run workflow**, elige el grupo y `prueba` para descargarlas, o `publicar` para subirlas. Solo publica las que tienen `"aprobado": true`, y no entran al calendario.
+2. **En la app de Instagram, se agrupan una vez por destacada.** Ve a **Perfil → + Nuevo**, marca las historias del grupo, toca **Siguiente**, ponle el nombre y en **Editar portada** elige la imagen de `perfil/` (destacada-como-funciona.png, destacada-demo.png, destacada-rubros.png, destacada-preguntas.png). Las historias duran 24 horas, pero dentro de una destacada quedan para siempre.

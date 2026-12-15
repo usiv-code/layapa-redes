@@ -1,0 +1,103 @@
+# La Yapa · historias para las destacadas del perfil de Instagram (destacadas.json).
+# Instagram no deja crear destacadas por API: este flujo publica las historias y después
+# se agrupan en la app (Perfil → + Nuevo). Solo publica las que tienen "aprobado": true.
+name: Historias para destacadas
+
+on:
+  workflow_dispatch:
+    inputs:
+      grupo:
+        description: 'Qué destacada'
+        type: choice
+        default: 'todas'
+        options: ['todas', 'como-funciona', 'demo', 'rubros', 'preguntas']
+      modo:
+        description: 'prueba = solo genera los archivos para descargar; publicar = los sube a Instagram'
+        type: choice
+        default: 'prueba'
+        options: ['prueba', 'publicar']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  destacadas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TZ: America/Santiago
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ vars.IG_USER_ID }}
+      IG_USUARIO: ${{ vars.IG_USUARIO || 'layapausiv' }}
+      PUBLIC_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+      AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+      AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+      GRUPO: ${{ github.event.inputs.grupo }}
+      MODO: ${{ github.event.inputs.modo }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar ffmpeg y dependencias
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -r requirements.txt
+      - name: Generar las historias
+        run: |
+          python - <<'PY' > /tmp/ids
+          import json, os
+          g = os.environ['GRUPO']; modo = os.environ['MODO']
+          for h in json.load(open('destacadas.json'))['historias']:
+              if g in ('todas', h['grupo']) and (modo == 'prueba' or h.get('aprobado') is True):
+                  print(h['id'])
+          PY
+          [ -s /tmp/ids ] || { echo "No hay historias para publicar (¿faltan \"aprobado\": true?)"; exit 1; }
+          for id in $(cat /tmp/ids); do python layapa_redes.py --generar "$id" medios; done
+          rm -rf medios/*-tmp
+      - name: Guardar para descargar (no publica)
+        if: env.MODO == 'prueba'
+        uses: actions/upload-artifact@v4
+        with:
+          name: destacadas-${{ github.event.inputs.grupo }}
+          path: |
+            medios/*.mp4
+            medios/*.jpg
+          retention-days: 14
+      - name: Subir los archivos a la rama "medios" (GitHub Pages)
+        if: env.MODO == 'publicar'
+        run: |
+          rm -rf /tmp/medios && cp -r medios /tmp/medios
+          git config user.name "layapa-bot"; git config user.email "layapa-bot@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin medios && git switch -f -C medios origin/medios
+            cp /tmp/medios/*.mp4 /tmp/medios/*.jpg . 2>/dev/null || true
+            git add -A . ':(exclude)medios' ':(exclude)__pycache__'
+            git commit -qm "Medios destacadas $GRUPO" || true
+            git push -q origin medios && break
+            sleep 10
+          done
+          git switch -f -q main
+          for id in $(cat /tmp/ids); do
+            for f in $(python -c "import json;print(' '.join(json.load(open('/tmp/medios/$id.json'))['archivos']))"); do
+              u="$PUBLIC_URL/$f"
+              for j in $(seq 1 40); do [ "$(curl -s -o /dev/null -w '%{http_code}' "$u")" = 200 ] && break; sleep 15; done
+              echo "En línea: $u"
+            done
+          done
+      - name: Publicar en Instagram
+        if: env.MODO == 'publicar'
+        run: |
+          rm -rf medios && cp -r /tmp/medios medios
+          fallas=0
+          for id in $(cat /tmp/ids); do
+            python layapa_redes.py --publicar "$id" medios || fallas=$((fallas+1))
+            sleep 20
+          done
+          echo "### Historias publicadas" >> "$GITHUB_STEP_SUMMARY"
+          echo "Ahora en Instagram: Perfil → + Nuevo → marca las historias → ponle nombre y portada." >> "$GITHUB_STEP_SUMMARY"
+          [ "$fallas" = 0 ]
