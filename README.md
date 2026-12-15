@@ -25,9 +25,16 @@ En tu computador: `pip install -r requirements.txt` (y ffmpeg), luego `python la
 1. **Repositorio público** (GitHub Pages gratis necesita repo público). No hay nada secreto en el código: los tokens van como secretos.
 2. **GitHub Pages:** después de la primera publicación existe la rama `medios`. Settings → Pages → Deploy from a branch → `medios` / root.
    Para que exista antes, corre una vez Publicar en modo publicar con un post de prueba, o crea la rama a mano con la carpeta `paginas/`.
-3. **Token de Instagram:** en developers.facebook.com, crea una app de tipo Empresa con el producto *Instagram* → *API setup with Instagram login*,
-   agrega @layapausiv y genera el token. Guárdalo como secreto `IG_ACCESS_TOKEN`. (Si prefieres, la misma app de Marea sirve: agregas @layapausiv como otra cuenta.)
-4. **Secreto `GH_PAT`:** token de GitHub (fine-grained) con permiso *Secrets: read and write* sobre este repo. Lo usa la renovación semanal del token.
+3. **Token de Instagram (`IG_ACCESS_TOKEN`).** Sirven dos tipos:
+   - **Usuario del sistema de Meta Business (empieza con `EAA`, no caduca).** Es el que Meta da a las apps nuevas.
+     En business.facebook.com, portafolio La Yapa → Configuración → Usuarios → Usuarios del sistema → Agregar.
+     Asígnale la app, la página de Facebook y la cuenta de Instagram, y genera el token con los permisos
+     `instagram_basic`, `instagram_content_publish`, `pages_show_list`, `pages_read_engagement` y `business_management`,
+     caducidad "Nunca". El programa encuentra solo la cuenta @layapausiv a través de la página; si no, pon su ID en la variable `IG_USER_ID`.
+   - **Instagram login (empieza con `IG`, dura 60 días).** Solo en apps antiguas con *API setup with Instagram login*.
+     Se renueva solo cada lunes y para eso necesita el secreto `GH_PAT`.
+   Después corre Actions → **Revisar conexión con Instagram**: muestra la cuenta y si hay permiso para publicar, sin publicar nada.
+4. **Secreto `GH_PAT` (solo con token IG o TikTok):** token de GitHub (fine-grained) con permiso *Secrets: read and write* sobre este repo.
 5. **Correo (opcional):** `GMAIL_USER` = layapausiv@gmail.com y `GMAIL_APP_PASSWORD` = una contraseña de aplicación de esa cuenta.
 6. **TikTok (opcional):** en developers.tiktok.com, una app con *Content Posting API* y los permisos `user.info.basic`, `video.upload`, `video.publish`.
    Redirect URI: `https://<usuario>.github.io/<repo>/tiktok/`. Guarda `TIKTOK_CLIENT_KEY` y `TIKTOK_CLIENT_SECRET`, abre
@@ -47,7 +54,8 @@ Los secretos los pegas tú directo en GitHub (Settings → Secrets and variables
 | `assets/` | Fuente Plus Jakarta Sans (licencia OFL) |
 | `paginas/` | Página para conectar TikTok, publicada en la rama `medios` |
 | `.github/workflows/publicar.yml` | Cada 30 min: publica lo aprobado que toque |
-| `.github/workflows/renovar-token.yml` | Cada lunes: renueva el token de Instagram (dura 60 días) |
+| `.github/workflows/renovar-token.yml` | Cada lunes: renueva el token IG (el EAA no caduca) |
+| `.github/workflows/revisar-conexion.yml` | A mano: revisa token y cuenta sin publicar |
 | `.github/workflows/conectar-tiktok.yml` | Una vez al año: conecta TikTok |
 
 ## Escenas disponibles en `contenido.json`

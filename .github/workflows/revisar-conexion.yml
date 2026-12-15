@@ -1,0 +1,25 @@
+# La Yapa · revisa que el token de Instagram sirva, sin publicar nada.
+# Actions → Revisar conexión con Instagram → Run workflow.
+name: Revisar conexión con Instagram
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ vars.IG_USER_ID }}
+      IG_USUARIO: ${{ vars.IG_USUARIO || 'layapausiv' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Revisar token y cuenta (no publica)
+        run: python layapa_redes.py --revisar

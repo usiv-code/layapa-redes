@@ -1,5 +1,6 @@
 # La Yapa · renueva el token de Instagram cada semana (duran 60 días) y lo guarda en el secreto IG_ACCESS_TOKEN.
-# Requiere el secreto GH_PAT: un token de GitHub con permiso "Secrets: read and write" sobre este repo.
+# Con token de usuario del sistema de Meta (EAA) no hace nada, porque ese token no caduca.
+# Con token de Instagram (IG) requiere el secreto GH_PAT: un token de GitHub con permiso "Secrets: read and write" sobre este repo.
 name: Renovar token de Instagram
 
 on:
@@ -28,6 +29,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
+          [ -f /tmp/ig-token ] || { echo "Token de usuario del sistema: no caduca, no hay nada que guardar ✅"; exit 0; }
           [ -n "$GH_TOKEN" ] || { echo "Falta el secreto GH_PAT"; exit 1; }
           gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" < /tmp/ig-token
           rm -f /tmp/ig-token

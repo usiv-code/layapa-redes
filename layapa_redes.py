@@ -5,6 +5,7 @@
   python layapa_redes.py --texto ID                  # muestra el texto del post
   python layapa_redes.py --generar ID medios         # dibuja el reel / carrusel / historia en la carpeta
   python layapa_redes.py --publicar ID medios        # publica en Instagram (y TikTok si es reel)
+  python layapa_redes.py --revisar                   # revisa token y cuenta sin publicar nada
   python layapa_redes.py --renovar-token             # renueva el token de Instagram (lo deja en IG_TOKEN_NUEVO_ARCHIVO)
   python layapa_redes.py --tiktok-url CLIENT_KEY     # enlace para conectar TikTok
   python layapa_redes.py --tiktok-canjear CODIGO     # cambia el código por un refresh token
@@ -155,13 +156,54 @@ def graph(url, datos=None):
         raise RuntimeError(f'Instagram respondió {e.code}: {cuerpo[:400]}') from None
 
 
+def _es_eaa(c):
+    return c['token'].startswith('EAA')
+
+
 def _usuario(c):
+    """ID de la cuenta de Instagram. Con token IG lo da /me; con token EAA (usuario del sistema de
+    Meta Business) se busca en las páginas que tiene asignadas, o se pone en la variable IG_USER_ID."""
     if c['user']:
         return c['user']
-    r = graph(f"{c['base']}/{VER}/me?fields=user_id,username&access_token={urllib.parse.quote(c['token'])}")
+    tk = urllib.parse.quote(c['token'])
+    if _es_eaa(c):
+        buscado = os.environ.get('IG_USUARIO', 'layapausiv').lstrip('@').lower()
+        r = graph(f"{c['base']}/{VER}/me/accounts?fields=name,instagram_business_account%7Bid,username%7D&limit=50&access_token={tk}")
+        cuentas = [x['instagram_business_account'] for x in r.get('data', []) if x.get('instagram_business_account')]
+        elegida = next((x for x in cuentas if (x.get('username') or '').lower() == buscado), cuentas[0] if len(cuentas) == 1 else None)
+        if not elegida:
+            vistas = ', '.join('@' + (x.get('username') or '?') for x in cuentas) or 'ninguna'
+            raise RuntimeError('No encontré la cuenta de Instagram con este token (cuentas vistas: ' + vistas + '). '
+                               'Asigna la página de Facebook al usuario del sistema, o pon el ID en la variable IG_USER_ID.')
+        c['user'] = str(elegida['id'])
+        log(f"Cuenta de Instagram: @{elegida.get('username')} ({c['user']})")
+        return c['user']
+    r = graph(f"{c['base']}/{VER}/me?fields=user_id,username&access_token={tk}")
     c['user'] = str(r.get('user_id') or r.get('id'))
     log(f"Cuenta de Instagram: @{r.get('username')} ({c['user']})")
     return c['user']
+
+
+def revisar():
+    """Revisa que el token sirva, sin publicar nada: cuenta, tipo de token y cupo de publicaciones."""
+    c = _cfg()
+    if not c['token']:
+        raise SystemExit('Falta el secreto IG_ACCESS_TOKEN')
+    log('Token:', 'usuario del sistema de Meta (EAA, no caduca)' if _es_eaa(c) else 'Instagram (IG, se renueva cada lunes)')
+    u = _usuario(c)
+    tk = urllib.parse.quote(c['token'])
+    r = graph(f"{c['base']}/{VER}/{u}?fields=username,name,media_count,followers_count&access_token={tk}")
+    log(f"Cuenta: @{r.get('username')} · {r.get('media_count', 0)} publicaciones · {r.get('followers_count', 0)} seguidores")
+    try:
+        cupo = graph(f"{c['base']}/{VER}/{u}/content_publishing_limit?fields=quota_usage,config&access_token={tk}")
+        d = (cupo.get('data') or [{}])[0]
+        log(f"Permiso para publicar OK · usadas {d.get('quota_usage', 0)} de {(d.get('config') or {}).get('quota_total', '?')} en 24 h")
+    except Exception as e:
+        raise SystemExit(f'El token lee la cuenta pero no tiene permiso para publicar (instagram_content_publish): {e}')
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+            f.write(f"### Conexión con Instagram ✅\n\n@{r.get('username')} (ID {u}). No se publicó nada.\n")
+    log('Conexión lista. No se publicó nada.')
 
 
 def _esperar(c, cont, que, intentos=60, seg=5):
@@ -261,6 +303,9 @@ def renovar_token():
     tk = os.environ.get('IG_ACCESS_TOKEN', '')
     if not tk:
         raise SystemExit('Falta IG_ACCESS_TOKEN')
+    if tk.startswith('EAA'):
+        log('El token es de usuario del sistema de Meta y no caduca: no hay nada que renovar.')
+        return
     r = graph('https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=' + urllib.parse.quote(tk))
     nuevo = r.get('access_token')
     if not nuevo:
@@ -378,6 +423,8 @@ if __name__ == '__main__':
         publicar(a[1], a[2] if len(a) > 2 else 'medios')
     elif a[0] == '--renovar-token':
         renovar_token()
+    elif a[0] == '--revisar':
+        revisar()
     elif a[0] == '--tiktok-url':
         print(tiktok_url(a[1] if len(a) > 1 else os.environ.get('TIKTOK_CLIENT_KEY', '')))
     elif a[0] == '--tiktok-canjear':
