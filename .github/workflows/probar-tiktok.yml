@@ -1,0 +1,47 @@
+# La Yapa · prueba de TikTok: manda un reel ya publicado (por defecto el de presentación) a la bandeja de TikTok.
+# No toca Instagram ni Facebook. Sirve para comprobar la conexión sin esperar al próximo reel.
+name: Probar TikTok
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: 'Reel ya publicado en contenido.json'
+        default: 'r01-que-es-la-yapa'
+
+permissions:
+  contents: write
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PUBLIC_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+      TIKTOK_MODO: borrador
+      TIKTOK_REFRESH_NUEVO_ARCHIVO: /tmp/tiktok-refresh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Revisar secretos
+        run: |
+          for s in TIKTOK_CLIENT_KEY TIKTOK_CLIENT_SECRET TIKTOK_REFRESH_TOKEN; do
+            [ -n "${!s}" ] && echo "$s: ok" || { echo "Falta el secreto $s"; exit 1; }
+          done
+      - name: Mandar el reel a la bandeja de TikTok
+        run: |
+          ID="${{ inputs.id }}"
+          curl -sfL -o "/tmp/$ID-reel.mp4" "$PUBLIC_URL/$ID-reel.mp4"
+          python -c "import layapa_redes as l,sys; print(l.tiktok_subir('/tmp/$ID-reel.mp4', l.texto_post(l.post('$ID'))))"
+      - name: Guardar el token nuevo de TikTok
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          [ -s /tmp/tiktok-refresh ] || exit 0
+          gh secret set TIKTOK_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < /tmp/tiktok-refresh && rm -f /tmp/tiktok-refresh
