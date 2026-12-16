@@ -1,13 +1,15 @@
 {
  "id": "h01-tip-premio-cerca",
  "tipo": "historia",
- "fecha": "2026-12-16T14:03:12-03:00",
- "ok": false,
- "errores": [
-  "Instagram: Instagram respondió 400: {\"error\":{\"message\":\"API access blocked.\",\"type\":\"OAuthException\",\"code\":200,\"error_subcode\":5258005,\"fbtrace_id\":\"ApHL9lZoK0KVYYbT0CQrQ_e\"}}"
- ],
+ "fecha": "2026-12-16T15:14:27-03:00",
+ "ok": true,
+ "instagram": {
+  "id": "17989932234133449",
+  "permalink": "https://www.instagram.com/stories/layapausiv/4053583813058417916"
+ },
+ "errores": [],
  "correo": {
-  "asunto": "⚠️ La Yapa no pudo publicar: Tip: premio alcanzable",
-  "texto": "Post: Tip: premio alcanzable (historia)\nInstagram: no publicado\nFacebook: no publicado\n\nErrores:\nInstagram: Instagram respondió 400: {\"error\":{\"message\":\"API access blocked.\",\"type\":\"OAuthException\",\"code\":200,\"error_subcode\":5258005,\"fbtrace_id\":\"ApHL9lZoK0KVYYbT0CQrQ_e\"}}"
+  "asunto": "✅ La Yapa publicó: Tip: premio alcanzable",
+  "texto": "Post: Tip: premio alcanzable (historia)\nInstagram: https://www.instagram.com/stories/layapausiv/4053583813058417916\nFacebook: no publicado"
  }
 }
