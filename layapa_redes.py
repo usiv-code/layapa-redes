@@ -85,6 +85,9 @@ def ya_publicado(id_):
 
 
 def pendiente():
+    if en_pausa():
+        log('En pausa (archivo PAUSA):', en_pausa())
+        return None
     ahora = datetime.datetime.now(TZ)
     ventana = float(os.environ.get('VENTANA_HORAS', '4'))
     elegido = None
@@ -156,15 +159,62 @@ def _cfg():
     return {'token': token, 'base': base, 'user': os.environ.get('IG_USER_ID', ''), 'url': os.environ.get('PUBLIC_URL', '').rstrip('/')}
 
 
+TOPE_USO = float(os.environ.get('TOPE_USO_META', '75'))  # % de los límites de Meta en que el programa se detiene
+
+
+class MetaFreno(RuntimeError):
+    """Meta pidió frenar (límite de uso cerca o bloqueo). No se reintenta: se espera al próximo turno."""
+
+
+def _uso(cabeceras):
+    """Lee X-App-Usage y X-Business-Use-Case-Usage y devuelve el % más alto usado."""
+    alto = 0.0
+    for nombre in ('X-App-Usage', 'X-Business-Use-Case-Usage', 'X-Page-Usage'):
+        crudo = cabeceras.get(nombre)
+        if not crudo:
+            continue
+        try:
+            datos = json.loads(crudo)
+        except ValueError:
+            continue
+        grupos = [datos] if nombre != 'X-Business-Use-Case-Usage' else [x for v in datos.values() for x in v]
+        for g in grupos:
+            for k in ('call_count', 'total_cputime', 'total_time', 'acc_id_util_pct'):
+                if isinstance(g.get(k), (int, float)):
+                    alto = max(alto, float(g[k]))
+            if g.get('estimated_time_to_regain_access'):
+                alto = max(alto, 100.0)
+    return alto
+
+
+# Códigos de Meta que significan "para": límites de uso, bloqueo o restricción de la app/cuenta.
+FRENAR = {4, 17, 32, 200, 368, 613, 80001, 80002, 80004, 80006}
+
+
 def graph(url, datos=None):
     body = urllib.parse.urlencode(datos).encode() if datos is not None else None
     req = urllib.request.Request(url, data=body, method='POST' if body is not None else 'GET', headers={'User-Agent': 'layapa-redes'})
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
+            uso = _uso(r.headers)
+            if uso >= TOPE_USO:
+                raise MetaFreno(f'Meta: uso al {uso:.0f}% del límite, se detiene hasta el próximo turno')
             return json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
         cuerpo = e.read().decode(errors='replace')
+        try:
+            codigo = json.loads(cuerpo).get('error', {}).get('code')
+        except ValueError:
+            codigo = None
+        if codigo in FRENAR:
+            raise MetaFreno(f'Meta pidió frenar ({e.code}, código {codigo}): {cuerpo[:300]}') from None
         raise RuntimeError(f'Instagram respondió {e.code}: {cuerpo[:400]}') from None
+
+
+def en_pausa():
+    """Archivo PAUSA en la raíz del repo: no se llama a Meta hasta borrarlo."""
+    ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'PAUSA')
+    return open(ruta, encoding='utf-8').read().strip() or 'en pausa' if os.path.exists(ruta) else ''
 
 
 def _es_eaa(c):
@@ -231,7 +281,7 @@ def revisar():
     log('Conexión lista. No se publicó nada.')
 
 
-def _esperar(c, cont, que, intentos=60, seg=5):
+def _esperar(c, cont, que, intentos=20, seg=20):
     for _ in range(intentos):
         r = graph(f"{c['base']}/{VER}/{cont}?fields=status_code&access_token={urllib.parse.quote(c['token'])}")
         if r.get('status_code') == 'FINISHED':
@@ -285,6 +335,8 @@ def _pagina_fb(c):
 def portada_fb(url_imagen):
     """Pone la foto de portada de la página de Facebook (sin publicar una noticia en el muro).
     Necesita pages_manage_metadata y pages_manage_posts en el token."""
+    if en_pausa():
+        raise SystemExit(f'En pausa (archivo PAUSA): {en_pausa()}')
     c = _cfg()
     pag = _pagina_fb(c)
     ptk = pag['access_token']
@@ -337,6 +389,8 @@ def _ya_en_instagram(c, texto):
 
 def solo_fb(id_):
     """Publica en la página de Facebook un post que ya salió en Instagram (sin volver a publicarlo allá)."""
+    if en_pausa():
+        raise SystemExit(f'En pausa (archivo PAUSA): {en_pausa()}')
     p = post(id_)
     if p.get('aprobado') is not True:
         raise SystemExit(f'El post "{id_}" no está aprobado')
@@ -357,6 +411,8 @@ def publicar(id_, carpeta):
         raise SystemExit(f'El post "{id_}" no está aprobado en contenido.json')
     with open(os.path.join(carpeta, f'{id_}.json'), encoding='utf-8') as f:
         info = json.load(f)
+    if en_pausa():
+        raise SystemExit(f'En pausa (archivo PAUSA): {en_pausa()}')
     c = _cfg()
     salida = {'id': id_, 'tipo': p['tipo'], 'fecha': datetime.datetime.now(TZ).isoformat(timespec='seconds'), 'ok': False}
     errores = []

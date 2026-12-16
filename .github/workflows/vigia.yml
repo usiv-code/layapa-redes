@@ -1,5 +1,6 @@
 # La Yapa · vigía: el reloj que publica a la hora exacta, dentro de GitHub (sin instalar nada).
-# Corre casi 6 horas revisando cada 2 minutos si toca un post APROBADO; si toca, lanza "Publicar".
+# Corre casi 6 horas revisando cada 2 minutos si toca un post APROBADO (solo mira GitHub, no llama a Meta);
+# si toca, lanza "Publicar" una sola vez por turno: si Meta falla, no insiste.
 # Antes de terminar se vuelve a lanzar solo, así nunca se detiene. Los cron de GitHub llegan tarde,
 # por eso este vigía. El cron de abajo solo lo revive si algún día la cadena se corta.
 # Para detenerlo: Actions → Vigía → ... → Disable workflow.
@@ -42,7 +43,7 @@ jobs:
             GITHUB_OUTPUT=/tmp/out python layapa_redes.py --pendiente > /tmp/log 2>&1 || cat /tmp/log
             ID=$(sed -n 's/^id=//p' /tmp/out)
             AHORA=$(date +%s)
-            if [ -n "$ID" ] && [ $(( AHORA - ${lanzado[$ID]:-0} )) -gt 1800 ]; then
+            if [ -n "$ID" ] && [ -z "${lanzado[$ID]:-}" ]; then
               echo "$(date '+%F %H:%M') toca $ID → lanzando Publicar"
               gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/publicar.yml/dispatches" \
                 -f ref=main -f "inputs[id]=$ID" -f "inputs[modo]=publicar" && lanzado[$ID]=$AHORA

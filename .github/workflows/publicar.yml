@@ -1,11 +1,10 @@
 # La Yapa · publica en Instagram (Facebook lo comparte solo) y TikTok según contenido.json.
-# Cada 30 minutos revisa si toca un post APROBADO ("aprobado": true). Si GitHub llega más de
+# El Vigía revisa cada 2 minutos si toca un post APROBADO ("aprobado": true). Si GitHub llega más de
 # VENTANA_HORAS tarde (4 por defecto), no publica. Nada sin "aprobado": true sale nunca.
 name: Publicar
 
 on:
-  schedule:
-    - cron: '7,37 * * * *'
+  # Lo lanza el Vigía (vigia.yml) a la hora de cada post. Sin cron propio: menos llamadas, sin duplicados.
   workflow_dispatch:
     inputs:
       id:
