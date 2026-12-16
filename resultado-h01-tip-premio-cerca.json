@@ -1,0 +1,13 @@
+{
+ "id": "h01-tip-premio-cerca",
+ "tipo": "historia",
+ "fecha": "2026-12-16T14:03:12-03:00",
+ "ok": false,
+ "errores": [
+  "Instagram: Instagram respondió 400: {\"error\":{\"message\":\"API access blocked.\",\"type\":\"OAuthException\",\"code\":200,\"error_subcode\":5258005,\"fbtrace_id\":\"ApHL9lZoK0KVYYbT0CQrQ_e\"}}"
+ ],
+ "correo": {
+  "asunto": "⚠️ La Yapa no pudo publicar: Tip: premio alcanzable",
+  "texto": "Post: Tip: premio alcanzable (historia)\nInstagram: no publicado\nFacebook: no publicado\n\nErrores:\nInstagram: Instagram respondió 400: {\"error\":{\"message\":\"API access blocked.\",\"type\":\"OAuthException\",\"code\":200,\"error_subcode\":5258005,\"fbtrace_id\":\"ApHL9lZoK0KVYYbT0CQrQ_e\"}}"
+ }
+}
