@@ -1,0 +1,24 @@
+{
+ "id": "r03-adios-carton",
+ "tipo": "reel",
+ "fecha": "2026-12-22T20:02:59-03:00",
+ "ok": true,
+ "instagram": {
+  "id": "18104744555662025",
+  "permalink": "https://www.instagram.com/reel/DhRMC8GzMfG/"
+ },
+ "facebook": {
+  "id": "1494288426189051",
+  "permalink": "https://www.facebook.com/1494288426189051"
+ },
+ "tiktok": {
+  "modo": "borrador",
+  "publish_id": "v_inbox_file~v2.7722267945195505716",
+  "estado": "SEND_TO_USER_INBOX"
+ },
+ "errores": [],
+ "correo": {
+  "asunto": "✅ La Yapa publicó: Adiós a la tarjeta de cartón",
+  "texto": "Post: Adiós a la tarjeta de cartón (reel)\nInstagram: https://www.instagram.com/reel/DhRMC8GzMfG/\nFacebook: https://www.facebook.com/1494288426189051\nTikTok: quedó en la bandeja de la app, publícalo desde ahí."
+ }
+}
