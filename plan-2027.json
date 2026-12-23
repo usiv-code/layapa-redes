@@ -1,12 +1,12 @@
 {
- "nota": "Plan nuevo propuesto (reels y publicaciones públicas). NADA de este archivo se publica solo: el Vigía solo mira contenido.json. Cuando Cristian apruebe, los posts pasan a contenido.json.",
+ "nota": "Plan 2027 aprobado por Cristian el 23-12 ('Dale, desde hoy'). Ya está copiado en contenido.json, que es lo que publica el Vigía.",
  "publicaciones": [
   {
    "id": "m01-pedidos-por-app",
    "tipo": "reel",
-   "fecha": "2026-12-28",
+   "fecha": "2026-12-23",
    "hora": "19:30",
-   "aprobado": false,
+   "aprobado": true,
    "redes": [
     "instagram",
     "facebook",
@@ -63,9 +63,9 @@
   {
    "id": "m04-arma-tu-tarjeta",
    "tipo": "carrusel",
-   "fecha": "2026-12-29",
+   "fecha": "2026-12-24",
    "hora": "12:30",
-   "aprobado": false,
+   "aprobado": true,
    "redes": [
     "instagram",
     "facebook"
@@ -119,9 +119,9 @@
   {
    "id": "m02-antes-que-google",
    "tipo": "reel",
-   "fecha": "2026-12-30",
+   "fecha": "2026-12-25",
    "hora": "19:30",
-   "aprobado": false,
+   "aprobado": true,
    "redes": [
     "instagram",
     "facebook",
@@ -176,9 +176,9 @@
   {
    "id": "m03-octavo-cafe",
    "tipo": "reel",
-   "fecha": "2027-01-01",
+   "fecha": "2026-12-27",
    "hora": "19:30",
-   "aprobado": false,
+   "aprobado": true,
    "redes": [
     "instagram",
     "facebook",
@@ -253,9 +253,9 @@
   {
    "id": "m05-peluquerias",
    "tipo": "reel",
-   "fecha": "2027-01-03",
+   "fecha": "2026-12-29",
    "hora": "19:30",
-   "aprobado": false,
+   "aprobado": true,
    "redes": [
     "instagram",
     "facebook",
@@ -305,9 +305,9 @@
   {
    "id": "m07-sin-app-sin-carton",
    "tipo": "reel",
-   "fecha": "2027-01-04",
+   "fecha": "2026-12-30",
    "hora": "19:30",
-   "aprobado": false,
+   "aprobado": true,
    "redes": [
     "instagram",
     "facebook",
@@ -366,9 +366,9 @@
   {
    "id": "m06-pedidos-paso-a-paso",
    "tipo": "carrusel",
-   "fecha": "2027-01-05",
+   "fecha": "2026-12-31",
    "hora": "12:30",
-   "aprobado": false,
+   "aprobado": true,
    "redes": [
     "instagram",
     "facebook"
@@ -416,9 +416,9 @@
   {
    "id": "m08-te-falta-poco",
    "tipo": "reel",
-   "fecha": "2027-01-06",
+   "fecha": "2027-01-01",
    "hora": "19:30",
-   "aprobado": false,
+   "aprobado": true,
    "redes": [
     "instagram",
     "facebook",
@@ -468,9 +468,9 @@
   {
    "id": "m09-panaderias-cumpleanos",
    "tipo": "reel",
-   "fecha": "2027-01-08",
+   "fecha": "2027-01-03",
    "hora": "19:30",
-   "aprobado": false,
+   "aprobado": true,
    "redes": [
     "instagram",
     "facebook",
@@ -522,9 +522,9 @@
   {
    "id": "m10-cuanto-cuesta",
    "tipo": "reel",
-   "fecha": "2027-01-10",
+   "fecha": "2027-01-05",
    "hora": "19:30",
-   "aprobado": false,
+   "aprobado": true,
    "redes": [
     "instagram",
     "facebook",
@@ -575,9 +575,9 @@
   {
    "id": "m11-a-prueba-de-vivos",
    "tipo": "reel",
-   "fecha": "2027-01-11",
+   "fecha": "2027-01-06",
    "hora": "19:30",
-   "aprobado": false,
+   "aprobado": true,
    "redes": [
     "instagram",
     "facebook",
@@ -623,9 +623,9 @@
   {
    "id": "m12-checklist-vuelven",
    "tipo": "carrusel",
-   "fecha": "2027-01-12",
+   "fecha": "2027-01-07",
    "hora": "12:30",
-   "aprobado": false,
+   "aprobado": true,
    "redes": [
     "instagram",
     "facebook"
@@ -672,9 +672,9 @@
   {
    "id": "m13-almacenes",
    "tipo": "reel",
-   "fecha": "2027-01-13",
+   "fecha": "2027-01-08",
    "hora": "19:30",
-   "aprobado": false,
+   "aprobado": true,
    "redes": [
     "instagram",
     "facebook",
@@ -731,9 +731,9 @@
   {
    "id": "m14-campanas-grupo-control",
    "tipo": "reel",
-   "fecha": "2027-01-15",
+   "fecha": "2027-01-10",
    "hora": "19:30",
-   "aprobado": false,
+   "aprobado": true,
    "redes": [
     "instagram",
     "facebook",
@@ -781,9 +781,9 @@
   {
    "id": "m15-heladerias-cupones",
    "tipo": "reel",
-   "fecha": "2027-01-17",
+   "fecha": "2027-01-12",
    "hora": "19:30",
-   "aprobado": false,
+   "aprobado": true,
    "redes": [
     "instagram",
     "facebook",
@@ -835,9 +835,9 @@
   {
    "id": "m16-resumen-lunes",
    "tipo": "reel",
-   "fecha": "2027-01-18",
+   "fecha": "2027-01-13",
    "hora": "19:30",
-   "aprobado": false,
+   "aprobado": true,
    "redes": [
     "instagram",
     "facebook",
@@ -881,9 +881,9 @@
   {
    "id": "m17-que-trae-cada-plan",
    "tipo": "carrusel",
-   "fecha": "2027-01-19",
+   "fecha": "2027-01-14",
    "hora": "12:30",
-   "aprobado": false,
+   "aprobado": true,
    "redes": [
     "instagram",
     "facebook"
@@ -930,9 +930,9 @@
   {
    "id": "m18-fundadores",
    "tipo": "reel",
-   "fecha": "2027-01-20",
+   "fecha": "2027-01-15",
    "hora": "19:30",
-   "aprobado": false,
+   "aprobado": true,
    "redes": [
     "instagram",
     "facebook",
@@ -977,9 +977,9 @@
   {
    "id": "m19-como-empiezas",
    "tipo": "reel",
-   "fecha": "2027-01-22",
+   "fecha": "2027-01-17",
    "hora": "19:30",
-   "aprobado": false,
+   "aprobado": true,
    "redes": [
     "instagram",
     "facebook",
@@ -1025,9 +1025,9 @@
   {
    "id": "m20-preguntas",
    "tipo": "reel",
-   "fecha": "2027-01-24",
+   "fecha": "2027-01-19",
    "hora": "19:30",
-   "aprobado": false,
+   "aprobado": true,
    "redes": [
     "instagram",
     "facebook",

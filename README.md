@@ -91,3 +91,7 @@ Instagram **no permite crear destacadas por API**. Por eso se arman en dos parte
 
 1. **GitHub publica las historias.** Están en `destacadas.json` (4 grupos: Cómo funciona y Demo como videos con voz; Rubros y Preguntas como imágenes). Ve a **Actions → Historias para destacadas → Run workflow**, elige el grupo y `prueba` para descargarlas, o `publicar` para subirlas. Solo publica las que tienen `"aprobado": true`, y no entran al calendario.
 2. **En la app de Instagram, se agrupan una vez por destacada.** Ve a **Perfil → + Nuevo**, marca las historias del grupo, toca **Siguiente**, ponle el nombre y en **Editar portada** elige la imagen de `perfil/` (destacada-como-funciona.png, destacada-demo.png, destacada-rubros.png, destacada-preguntas.png). Las historias duran 24 horas, pero dentro de una destacada quedan para siempre.
+
+## Ubicación en reels y carruseles
+
+El programa pone una ubicación (por ejemplo Colina) en cada reel y carrusel si hay un número de ubicación en la variable `IG_LOCATION_ID` (Settings → Secrets and variables → Actions → Variables) o en `"ubicacion_id"` de `contenido.json`. El número es el de la ubicación en Instagram: busca "Colina" en la pestaña Lugares de Instagram, abre la ubicación y copia el número que sale en su enlace (`instagram.com/explore/locations/NÚMERO/...`). Si Instagram no acepta la ubicación, publica igual sin ella. Sin número, publica sin ubicación.

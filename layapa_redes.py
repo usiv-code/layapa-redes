@@ -368,14 +368,37 @@ def _esperar(c, cont, que, intentos=20, seg=20):
     raise RuntimeError(f'Instagram tardó demasiado en procesar {que}')
 
 
+def lugar_id():
+    """Ubicación para reels y carruseles (página de lugar de Facebook, p. ej. Colina). Variable IG_LOCATION_ID
+    o "ubicacion_id" en contenido.json. Vacío = sin ubicación."""
+    v = os.environ.get('IG_LOCATION_ID', '').strip()
+    if not v:
+        with open(os.path.join(DIR, 'contenido.json'), encoding='utf-8') as f:
+            v = str(json.load(f).get('ubicacion_id') or '').strip()
+    return v
+
+
+def _crear_con_lugar(url, datos):
+    """Crea el contenedor con ubicación; si Instagram rechaza la ubicación, lo crea sin ella (no deja de publicar)."""
+    lid = lugar_id()
+    if lid:
+        try:
+            return graph(url, dict(datos, location_id=lid))['id']
+        except MetaFreno:
+            raise
+        except Exception as e:
+            log(f'Instagram no aceptó la ubicación {lid}, publico sin ella: {e}')
+    return graph(url, datos)['id']
+
+
 def _publicar_ig(c, info):
     u = _usuario(c)
     base = f"{c['base']}/{VER}/{u}"
     tk = c['token']
     url = lambda a: f"{c['url']}/{a}"
     if info['tipo'] == 'reel':
-        cont = graph(f'{base}/media', {'media_type': 'REELS', 'video_url': url(info['archivos'][0]), 'caption': info['texto'],
-                                       'share_to_feed': 'true', 'thumb_offset': os.environ.get('PORTADA_MS', '1500'), 'access_token': tk})['id']
+        cont = _crear_con_lugar(f'{base}/media', {'media_type': 'REELS', 'video_url': url(info['archivos'][0]), 'caption': info['texto'],
+                                       'share_to_feed': 'true', 'thumb_offset': os.environ.get('PORTADA_MS', '1500'), 'access_token': tk})
         _esperar(c, cont, 'el reel')
     elif info['tipo'] == 'carrusel':
         hijos = []
@@ -383,7 +406,7 @@ def _publicar_ig(c, info):
             h = graph(f'{base}/media', {'image_url': url(a), 'is_carousel_item': 'true', 'access_token': tk})['id']
             _esperar(c, h, 'una imagen', 30, 3)
             hijos.append(h)
-        cont = graph(f'{base}/media', {'media_type': 'CAROUSEL', 'children': ','.join(hijos), 'caption': info['texto'], 'access_token': tk})['id']
+        cont = _crear_con_lugar(f'{base}/media', {'media_type': 'CAROUSEL', 'children': ','.join(hijos), 'caption': info['texto'], 'access_token': tk})
         _esperar(c, cont, 'el carrusel', 30, 3)
     else:  # historia
         a = info['archivos'][0]
