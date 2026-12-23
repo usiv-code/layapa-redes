@@ -344,6 +344,19 @@ def medir():
     log('Medición lista. No se publicó nada.')
 
 
+def buscar_lugar(q):
+    """Solo lectura: busca páginas de lugar en Facebook para usar como ubicación (location_id) en Instagram."""
+    c = _cfg()
+    tk = urllib.parse.quote(c['token'])
+    for url in (f"{c['base']}/{VER}/pages/search?q={urllib.parse.quote(q)}&fields=id,name,location,link&limit=15&access_token={tk}",):
+        try:
+            r = graph(url)
+            for x in r.get('data', []):
+                print('::notice title=lugar::' + json.dumps(x, ensure_ascii=False))
+        except Exception as e:
+            print('::notice title=lugar-error::' + str(e)[:300])
+
+
 def _esperar(c, cont, que, intentos=20, seg=20):
     for _ in range(intentos):
         r = graph(f"{c['base']}/{VER}/{cont}?fields=status_code&access_token={urllib.parse.quote(c['token'])}")
@@ -650,6 +663,8 @@ if __name__ == '__main__':
         revisar()
     elif a[0] == '--medir':
         medir()
+    elif a[0] == '--buscar-lugar':
+        buscar_lugar(a[1] if len(a) > 1 else 'Colina')
     elif a[0] == '--solo-fb':
         solo_fb(a[1])
     elif a[0] == '--portada-fb':

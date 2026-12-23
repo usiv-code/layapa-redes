@@ -26,3 +26,6 @@ jobs:
       - name: Medir alcance de lo publicado (no publica)
         if: ${{ !cancelled() }}
         run: python layapa_redes.py --medir
+      - name: Buscar la ubicación Colina (no publica)
+        if: ${{ !cancelled() && github.ref_name != 'main' }}
+        run: python layapa_redes.py --buscar-lugar 'Colina, Chile'
