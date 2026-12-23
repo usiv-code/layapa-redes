@@ -48,8 +48,17 @@ def destacadas():
         return json.load(f)['historias']
 
 
+def plan_nuevo():
+    """Plan propuesto (plan-2027.json). Solo sirve para generar muestras: el Vigía nunca lo mira."""
+    ruta = os.path.join(DIR, 'plan-2027.json')
+    if not os.path.exists(ruta):
+        return []
+    with open(ruta, encoding='utf-8') as f:
+        return json.load(f)['publicaciones']
+
+
 def post(id_):
-    for p in contenido() + destacadas():
+    for p in contenido() + destacadas() + plan_nuevo():
         if p['id'] == id_:
             return p
     raise SystemExit(f'No existe el post "{id_}" en contenido.json ni en destacadas.json')

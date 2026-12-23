@@ -244,6 +244,73 @@ def _pegar(base, capa, xy, alfa=1.0):
     base.alpha_composite(capa, (int(xy[0]), int(xy[1])))
 
 
+# ---------- capturas reales de la app (como Marea: pantallas de verdad dentro de un celular) ----------
+_capturas = {}
+
+
+def _captura(nombre, ancho):
+    k = (nombre, ancho)
+    if k not in _capturas:
+        im = Image.open(os.path.join(DIR, 'capturas', nombre)).convert('RGB')
+        _capturas[k] = im.resize((ancho, int(im.height * ancho / im.width)), Image.LANCZOS)
+    return _capturas[k]
+
+
+def celular(esc, t, W, H, alto_max, estatico=False):
+    """Celular con la captura dentro. Si la captura es más alta que la pantalla, baja despacio (scroll)
+    desde 'desde' hasta 'hasta' (0 = arriba, 1 = abajo). 'toque': [x, y] relativos a la captura, marca un toque."""
+    borde = int(W * 0.022)
+    ancho = int(W * esc.get('ancho', 0.66))
+    pant_w = ancho - 2 * borde
+    img = _captura(esc['captura'], pant_w)
+    pant_h = min(img.height, alto_max - 2 * borde)
+    dur = esc.get('_dur', 4)
+    k = 1.0 if estatico else _ease((t - 0.6) / max(1.0, dur - 1.4))
+    desde, hasta = esc.get('desde', 0.0), esc.get('hasta', 1.0)
+    rango = img.height - pant_h
+    y0 = int(rango * (desde + (hasta - desde) * k)) if rango > 0 else 0
+    pant = img.crop((0, y0, pant_w, y0 + pant_h)).convert('RGBA')
+    if esc.get('toque') and not estatico:
+        tx, ty = esc['toque']
+        cx, cy = tx * pant_w, ty * img.height - y0
+        fase = ((t - esc.get('toque_t', 1.2)) % 1.4) / 1.4 if t > esc.get('toque_t', 1.2) else -1
+        if 0 <= fase and 0 <= cy <= pant_h:
+            capa = Image.new('RGBA', pant.size, (0, 0, 0, 0))
+            dd = ImageDraw.Draw(capa)
+            r = pant_w * (0.05 + 0.08 * fase)
+            dd.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(*NARANJA, int(255 * (1 - fase))), width=int(pant_w * 0.018))
+            r2 = pant_w * 0.035
+            dd.ellipse([cx - r2, cy - r2, cx + r2, cy + r2], fill=(255, 255, 255, int(170 * (1 - fase))))
+            pant.alpha_composite(capa)
+    marco = Image.new('RGBA', (ancho, pant_h + 2 * borde), (0, 0, 0, 0))
+    md = ImageDraw.Draw(marco)
+    md.rounded_rectangle([0, 0, ancho - 1, pant_h + 2 * borde - 1], radius=int(W * 0.07), fill=(6, 10, 18, 255), outline=(70, 82, 104, 255), width=3)
+    masc = Image.new('L', (pant_w, pant_h), 0)
+    ImageDraw.Draw(masc).rounded_rectangle([0, 0, pant_w - 1, pant_h - 1], radius=int(W * 0.052), fill=255)
+    marco.paste(pant, (borde, borde), masc)
+    # sombra
+    sombra = Image.new('RGBA', (ancho + 120, marco.height + 120), (0, 0, 0, 0))
+    ImageDraw.Draw(sombra).rounded_rectangle([60, 70, ancho + 60, marco.height + 70], radius=int(W * 0.07), fill=(0, 0, 0, 150))
+    sombra = sombra.filter(ImageFilter.GaussianBlur(28))
+    sombra.alpha_composite(marco, (60, 60))
+    return sombra
+
+
+def qr(enlace, px):
+    import segno
+    q = segno.make(enlace, error='m')
+    m = q.matrix
+    n = len(m) + 4
+    cel = max(1, px // n)
+    im = Image.new('RGBA', (n * cel, n * cel), (255, 255, 255, 255))
+    d = ImageDraw.Draw(im)
+    for y, fila in enumerate(m):
+        for x, v in enumerate(fila):
+            if v:
+                d.rectangle([(x + 2) * cel, (y + 2) * cel, (x + 3) * cel - 1, (y + 3) * cel - 1], fill=(*AZUL, 255))
+    return im
+
+
 # ---------- escena ----------
 def dibujar(esc, t, W=1080, H=1920, estatico=False, n=None, total_n=None):
     """Dibuja una escena en el instante t (segundos desde que empieza). estatico=True: estado final."""
@@ -348,6 +415,22 @@ def dibujar(esc, t, W=1080, H=1920, estatico=False, n=None, total_n=None):
         texto_bloque(ImageDraw.Draw(tmp2), (M, y + W * 0.38), esc['titulo'], int(W * 0.07), an, color)
         _pegar(capa, tmp2, (0, sube(1)), ap(1))
 
+    elif tipo == 'captura':
+        yt = H * 0.13
+        h1 = 0
+        if esc.get('titulo'):
+            tmp = Image.new('RGBA', (W, H))
+            h1 = texto_bloque(ImageDraw.Draw(tmp), (M, yt), esc['titulo'], int(W * 0.07), an, color)
+            _pegar(capa, tmp, (0, sube(0)), ap(0))
+        ytel = yt + h1 + H * 0.025
+        alto = int(H * 0.86 - ytel - (H * 0.06 if esc.get('texto') else 0))
+        tel = celular(esc, t, W, H, alto, estatico)
+        _pegar(capa, tel, ((W - tel.width) / 2, ytel - 60 + (1 - ap(1)) * 80), ap(1))
+        if esc.get('texto'):
+            tmp2 = Image.new('RGBA', (W, H))
+            texto_bloque(ImageDraw.Draw(tmp2), (M, ytel + tel.height - 110), esc['texto'], int(W * 0.04), an, GRIS if not claro else (70, 80, 100), peso=600, interlinea=1.3, centrado=True)
+            _pegar(capa, tmp2, (0, sube(2)), ap(2))
+
     elif tipo == 'cierre':
         ic = icono(int(W * 0.3))
         cy = H * (0.28 if vertical else 0.2)
@@ -367,6 +450,10 @@ def dibujar(esc, t, W=1080, H=1920, estatico=False, n=None, total_n=None):
         t3.rounded_rectangle([bx, by, bx + bw, by + bh], radius=int(bh * 0.28), fill=NARANJA_2)
         t3.text((bx + W * 0.06, by + bh * 0.27), boton, font=fb, fill=BLANCO)
         _pegar(capa, tmp3, (0, sube(2)), ap(2))
+        if esc.get('qr'):
+            cq = qr(esc['qr'], int(W * 0.26))
+            _pegar(capa, cq, ((W - cq.width) / 2, by + bh + H * 0.03 + sube(3)), ap(3))
+            by += cq.height + H * 0.03
         if esc.get('texto'):
             tmp4 = Image.new('RGBA', (W, H))
             texto_bloque(ImageDraw.Draw(tmp4), (M, by + bh + H * 0.03), esc['texto'], int(W * 0.036), an, GRIS if not claro else (70, 80, 100), peso=500, interlinea=1.35, centrado=True)
@@ -408,7 +495,7 @@ def grabar_reel(escenas, archivo, dur, W=1080, H=1920):
                 t = f / FPS
                 # cuando la animación ya terminó, se repite el cuadro (mucho más rápido)
                 fundido = i < len(escenas) - 1 and f >= n - 6
-                if ultimo is not None and t > congelar and not fundido and e.get('tipo') != 'tarjeta':
+                if ultimo is not None and t > congelar and not fundido and e.get('tipo') not in ('tarjeta', 'captura'):
                     p.stdin.write(ultimo)
                     continue
                 img = dibujar(e, t, W, H)

@@ -21,7 +21,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: publicar
+  group: ${{ github.ref_name == 'main' && 'publicar' || format('muestras-{0}', github.ref_name) }}
   cancel-in-progress: false
 
 jobs:
@@ -79,6 +79,22 @@ jobs:
             medios/*.jpg
             medios/*.json
           retention-days: 14
+
+      - name: Muestras de una rama (no publica): guardar el video en la rama "muestras"
+        if: steps.toca.outputs.id != '' && env.MODO == 'prueba' && github.ref_name != 'main'
+        run: |
+          ID="${{ steps.toca.outputs.id }}"
+          rm -rf /tmp/muestra && mkdir -p /tmp/muestra && cp medios/$ID*.mp4 medios/$ID*.jpg medios/$ID.json /tmp/muestra/ 2>/dev/null || true
+          git config user.name "layapa-bot"; git config user.email "layapa-bot@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            if git ls-remote --exit-code origin muestras > /dev/null; then git fetch -q origin muestras && git switch -f -C muestras origin/muestras
+            else git switch --orphan muestras && git rm -rf . --quiet || true; fi
+            cp /tmp/muestra/* .
+            git add -A . ':(exclude)medios' ':(exclude)__pycache__'
+            git commit -qm "Muestra $ID" || true
+            git push -q origin muestras && break
+            sleep 10
+          done
 
       - name: Subir los archivos a la rama "medios" (GitHub Pages)
         if: steps.toca.outputs.id != '' && env.MODO == 'publicar'
