@@ -80,7 +80,7 @@ jobs:
             medios/*.json
           retention-days: 14
 
-      - name: Muestras de una rama (no publica): guardar el video en la rama "muestras"
+      - name: "Muestras de una rama (no publica), video a la rama muestras"
         if: steps.toca.outputs.id != '' && env.MODO == 'prueba' && github.ref_name != 'main'
         run: |
           ID="${{ steps.toca.outputs.id }}"
