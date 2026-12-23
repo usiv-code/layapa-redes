@@ -281,6 +281,60 @@ def revisar():
     log('Conexión lista. No se publicó nada.')
 
 
+def medir():
+    """Solo lectura: alcance y reproducciones de cada publicación de Instagram (feed, reels e historias activas).
+    Escribe una tabla en el resumen de Actions y una línea ::notice:: por publicación. No publica nada."""
+    c = _cfg()
+    if not c['token']:
+        raise SystemExit('Falta el secreto IG_ACCESS_TOKEN')
+    u = _usuario(c)
+    tk = urllib.parse.quote(c['token'])
+    filas = []
+
+    def metricas(mid, listas):
+        for lista in listas:
+            try:
+                r = graph(f"{c['base']}/{VER}/{mid}/insights?metric={lista}&access_token={tk}")
+                return {m['name']: (m.get('values') or [{}])[0].get('value', m.get('total_value', {}).get('value')) for m in r.get('data', [])}
+            except MetaFreno:
+                raise
+            except Exception as e:
+                ultimo = str(e)[:160]
+        return {'error': ultimo}
+
+    cuenta = graph(f"{c['base']}/{VER}/{u}?fields=followers_count,media_count&access_token={tk}")
+    medios = graph(f"{c['base']}/{VER}/{u}/media?fields=id,caption,media_type,media_product_type,timestamp,permalink,like_count,comments_count&limit=50&access_token={tk}")
+    for m in medios.get('data', []):
+        tipo = m.get('media_product_type') or m.get('media_type')
+        if tipo == 'REELS':
+            listas = ['reach,views,saved,shares,total_interactions,ig_reels_avg_watch_time', 'reach,views,saved,shares,total_interactions', 'reach,plays,saved,shares']
+        else:
+            listas = ['reach,views,saved,shares,total_interactions', 'reach,impressions,saved', 'reach']
+        filas.append({'tipo': tipo, 'fecha': m.get('timestamp', '')[:16], 'tema': (m.get('caption') or '').split('\n')[0][:60],
+                      'me_gusta': m.get('like_count'), 'comentarios': m.get('comments_count'), 'link': m.get('permalink'), **metricas(m['id'], listas)})
+    try:
+        hist = graph(f"{c['base']}/{VER}/{u}/stories?fields=id,timestamp,permalink&access_token={tk}")
+        for h in hist.get('data', []):
+            filas.append({'tipo': 'HISTORIA', 'fecha': h.get('timestamp', '')[:16], 'tema': '(historia activa)', 'link': h.get('permalink'),
+                          **metricas(h['id'], ['reach,views,replies,shares,total_interactions', 'reach,impressions,replies', 'reach'])})
+    except MetaFreno:
+        raise
+    except Exception as e:
+        log(f'No pude leer historias activas: {e}')
+    log(f"Seguidores: {cuenta.get('followers_count')} · publicaciones: {cuenta.get('media_count')}")
+    print(f"::notice title=cuenta::seguidores={cuenta.get('followers_count')} publicaciones={cuenta.get('media_count')}")
+    for f in filas:
+        print('::notice title=medida::' + json.dumps(f, ensure_ascii=False).replace('%', '%25').replace('\n', ' '))
+    with open(os.path.join(os.environ.get('RUNNER_TEMP', '.'), 'medidas.json'), 'w', encoding='utf-8') as fh:
+        json.dump({'cuenta': cuenta, 'publicaciones': filas}, fh, ensure_ascii=False, indent=1)
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+            f.write('### Medidas de Instagram (solo lectura)\n\n| tipo | fecha | tema | alcance | vistas | guardados | compartidos |\n|---|---|---|---|---|---|---|\n')
+            for x in filas:
+                f.write(f"| {x['tipo']} | {x['fecha']} | {x['tema']} | {x.get('reach', '')} | {x.get('views', x.get('plays', ''))} | {x.get('saved', '')} | {x.get('shares', '')} |\n")
+    log('Medición lista. No se publicó nada.')
+
+
 def _esperar(c, cont, que, intentos=20, seg=20):
     for _ in range(intentos):
         r = graph(f"{c['base']}/{VER}/{cont}?fields=status_code&access_token={urllib.parse.quote(c['token'])}")
@@ -585,6 +639,8 @@ if __name__ == '__main__':
         renovar_token()
     elif a[0] == '--revisar':
         revisar()
+    elif a[0] == '--medir':
+        medir()
     elif a[0] == '--solo-fb':
         solo_fb(a[1])
     elif a[0] == '--portada-fb':

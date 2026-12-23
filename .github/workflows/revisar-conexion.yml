@@ -23,3 +23,6 @@ jobs:
           python-version: '3.12'
       - name: Revisar token y cuenta (no publica)
         run: python layapa_redes.py --revisar
+      - name: Medir alcance de lo publicado (no publica)
+        if: ${{ !cancelled() }}
+        run: python layapa_redes.py --medir
