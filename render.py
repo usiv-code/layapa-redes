@@ -408,8 +408,11 @@ def dibujar(esc, t, W=1080, H=1920, estatico=False, n=None, total_n=None):
     elif tipo == 'numero':
         tmp = Image.new('RGBA', (W, H))
         td = ImageDraw.Draw(tmp)
-        f = fuente(int(W * 0.32), 800)
-        td.text((M, y), esc['numero'], font=f, fill=NARANJA)
+        px = int(W * 0.32)
+        while px > 40 and fuente(px, 800).getlength(esc['numero']) > an:
+            px -= 8
+        f = fuente(px, 800)
+        td.text((M, y + (int(W * 0.32) - px) * 0.6), esc['numero'], font=f, fill=NARANJA)
         _pegar(capa, tmp, (0, sube(0)), ap(0))
         tmp2 = Image.new('RGBA', (W, H))
         texto_bloque(ImageDraw.Draw(tmp2), (M, y + W * 0.38), esc['titulo'], int(W * 0.07), an, color)
