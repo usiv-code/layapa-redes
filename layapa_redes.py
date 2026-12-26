@@ -374,7 +374,7 @@ def descubrir(archivo):
                 continue
             b = r.get('business_discovery', {})
             ult = ((b.get('media') or {}).get('data') or [{}])[0].get('timestamp', '')
-            print('::notice title=cuenta::' + json.dumps({'local': loc['n'], 'handle': b.get('username'), 'nombre': b.get('name'),
+            print('CUENTA ' + json.dumps({'local': loc['n'], 'handle': b.get('username'), 'nombre': b.get('name'),
                   'bio': (b.get('biography') or '')[:160].replace('\n', ' '), 'web': b.get('website'), 'seguidores': b.get('followers_count'),
                   'publicaciones': b.get('media_count'), 'ultima': ult[:10]}, ensure_ascii=False).replace('%', '%25'))
             time.sleep(1)
