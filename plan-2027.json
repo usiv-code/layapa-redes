@@ -1071,6 +1071,552 @@
     }
    ],
    "texto": "Las 3 preguntas que más nos hacen 🙋\n\n¿Mis clientes descargan algo? No.\n¿Y los que compran por apps? También suman.\n¿Premios a cambio de reseñas? Nunca: se ganan por visitas.\n\n¿Cuál es la tuya? Déjala en los comentarios 👇\n\nPrueba gratis 14 días en layapa.cl (link en la bio).\n\n#comerciolocal #colina #chicureo #pymechile #fidelizacion"
+  },
+  {
+   "id": "m03-octavo-cafe-15s",
+   "tipo": "reel",
+   "fecha": "2026-12-27",
+   "hora": "19:30",
+   "aprobado": false,
+   "redes": [
+    "instagram",
+    "facebook",
+    "tiktok"
+   ],
+   "tema": "El 8° café: así funciona para tu cliente",
+   "escenas": [
+    {
+     "tipo": "gancho",
+     "titulo": "Tu clienta va en su *8° café*. ¿Quién lleva la cuenta?",
+     "voz": "¿Su octavo café? ¿Quién lleva la cuenta?"
+    },
+    {
+     "tipo": "captura",
+     "captura": "visita-registrada.png",
+     "titulo": "Su celular, *sin app*",
+     "desde": 0,
+     "hasta": 0.2,
+     "voz": "Escanea el QR, suma al tiro, y la tarjeta queda en su celular."
+    },
+    {
+     "tipo": "cierre",
+     "titulo": "Que vuelvan *por la yapa*.",
+     "boton": "Prueba gratis 14 días",
+     "qr": "https://layapa.cl/demo",
+     "texto": "layapa.cl · sin contrato",
+     "voz": "Pruébala gratis en layapa punto ce ele."
+    }
+   ],
+   "texto": "Así se ve La Yapa desde el celular de tu cliente ☕\n\n1️⃣ Escanea el QR o toca el sticker, sin descargar ninguna app.\n2️⃣ Su visita se suma al instante.\n3️⃣ Canjea su premio con un código que vence en minutos.\n\n¿Cuál sería la yapa de tu local? Escríbela en los comentarios 👇\n\nPrueba gratis 14 días en layapa.cl (link en la bio). Pantallas reales de La Yapa con un local de ejemplo.\n\n#cafeteria #cafechile #comerciolocal #colina #chicureo #pymechile #fidelizacion"
+  },
+  {
+   "id": "m05-peluquerias-15s",
+   "tipo": "reel",
+   "fecha": "2026-12-29",
+   "hora": "19:30",
+   "aprobado": false,
+   "redes": [
+    "instagram",
+    "facebook",
+    "tiktok"
+   ],
+   "tema": "Peluquerías y barberías: te echamos de menos",
+   "escenas": [
+    {
+     "tipo": "gancho",
+     "titulo": "Tu cliente *dejó de venir*. ¿Te avisó?",
+     "voz": "Tu cliente dejó de venir a cortarse. ¿Te avisó?"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "La Yapa le escribe: *“te echamos de menos”*.",
+     "texto": "Sale solo por WhatsApp, con Yapa Conecta.",
+     "voz": "La Yapa le escribe sola: te echamos de menos."
+    },
+    {
+     "tipo": "cierre",
+     "titulo": "Que tu silla *no se enfríe*.",
+     "boton": "Prueba gratis 14 días",
+     "qr": "https://layapa.cl/demo",
+     "texto": "layapa.cl · sin contrato",
+     "voz": "Pruébala gratis en layapa punto ce ele."
+    }
+   ],
+   "texto": "Tu cliente de cada mes no avisa cuando se va. 💈\n\nCon La Yapa cada corte suma en su tarjeta digital, y si deja de venir le llega solo un “te echamos de menos” por WhatsApp (desde Yapa Conecta).\n\n¿Cada cuánto vuelven tus clientes? 👇\n\nPrueba gratis 14 días en layapa.cl (link en la bio).\n\n#peluqueria #barberia #barberiachile #comerciolocal #colina #chicureo #pymechile #fidelizacion"
+  },
+  {
+   "id": "m07-sin-app-sin-carton-15s",
+   "tipo": "reel",
+   "fecha": "2026-12-30",
+   "hora": "19:30",
+   "aprobado": false,
+   "redes": [
+    "instagram",
+    "facebook",
+    "tiktok"
+   ],
+   "tema": "Sin app y sin cartón: un toque al sticker",
+   "escenas": [
+    {
+     "tipo": "gancho",
+     "titulo": "Nadie quiere *otra app*.",
+     "voz": "Tu cliente no quiere otra app."
+    },
+    {
+     "tipo": "captura",
+     "captura": "sumar-visita.png",
+     "titulo": "Un toque y *suma*",
+     "desde": 0.2,
+     "hasta": 0.85,
+     "toque": [
+      0.5,
+      0.91
+     ],
+     "toque_t": 1.6,
+     "voz": "Toca el sticker o escanea el QR, y suma. Sin descargar nada."
+    },
+    {
+     "tipo": "cierre",
+     "titulo": "Sin app y *sin cartón*.",
+     "boton": "Prueba gratis 14 días",
+     "qr": "https://layapa.cl/demo",
+     "texto": "layapa.cl · sin contrato",
+     "voz": "Pruébala gratis en layapa punto ce ele."
+    }
+   ],
+   "texto": "Tu cliente no va a descargar otra app. Y no tiene que hacerlo 📲\n\nCon La Yapa acerca el celular al sticker NFC o escanea el QR y suma su punto. Su tarjeta queda en el celular, sin cartón que se pierda.\n\n¿Tus clientes todavía andan con cartón? 👇\n\nPrueba gratis 14 días en layapa.cl (link en la bio). Pantallas reales de La Yapa con un local de ejemplo.\n\n#nfc #codigoqr #comerciolocal #colina #chicureo #pymechile #fidelizacion"
+  },
+  {
+   "id": "m08-te-falta-poco-15s",
+   "tipo": "reel",
+   "fecha": "2027-01-01",
+   "hora": "19:30",
+   "aprobado": false,
+   "redes": [
+    "instagram",
+    "facebook",
+    "tiktok"
+   ],
+   "tema": "Te falta poco: el aviso que trae de vuelta",
+   "escenas": [
+    {
+     "tipo": "tarjeta",
+     "titulo": "A *1 visita* del premio… y no vuelve.",
+     "club": "Club de tu café",
+     "negocio": "Tu café",
+     "desde": 9,
+     "puntos": 9,
+     "total": 10,
+     "premio": "Al 10° café, el siguiente va por la casa",
+     "voz": "Le falta una visita para su premio, y no vuelve."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "La Yapa le recuerda: *“Te falta poco”*.",
+     "texto": "Sale solo por WhatsApp, con Yapa Conecta.",
+     "voz": "La Yapa le recuerda sola: te falta poco."
+    },
+    {
+     "tipo": "cierre",
+     "titulo": "Que *nadie* se quede a un punto.",
+     "boton": "Prueba gratis 14 días",
+     "qr": "https://layapa.cl/demo",
+     "texto": "layapa.cl · sin contrato",
+     "voz": "Pruébala gratis en layapa punto ce ele."
+    }
+   ],
+   "texto": "Está a 1 visita de su premio y no vuelve. Casi siempre es porque se le olvidó ☕\n\nCon La Yapa le llega solo un “te falta poco” por WhatsApp (desde Yapa Conecta). Lo enciendes una vez en Campañas.\n\n¿Cuántos clientes tienes a un punto del premio? 👇\n\nPrueba gratis 14 días en layapa.cl (link en la bio).\n\n#cafeteria #comerciolocal #colina #chicureo #pymechile #fidelizacion"
+  },
+  {
+   "id": "m09-panaderias-cumpleanos-15s",
+   "tipo": "reel",
+   "fecha": "2027-01-03",
+   "hora": "19:30",
+   "aprobado": false,
+   "redes": [
+    "instagram",
+    "facebook",
+    "tiktok"
+   ],
+   "tema": "Panaderías: cumpleaños con regalo",
+   "escenas": [
+    {
+     "tipo": "gancho",
+     "titulo": "¿Cuándo está de *cumpleaños* tu cliente de la marraqueta?",
+     "voz": "¿Sabes cuándo está de cumpleaños tu cliente de la marraqueta?"
+    },
+    {
+     "tipo": "captura",
+     "captura": "nuevo-cupon.png",
+     "titulo": "Un *cupón* para su mes",
+     "ancho": 0.78,
+     "desde": 0.3,
+     "hasta": 0.75,
+     "toque": [
+      0.68,
+      0.66
+     ],
+     "toque_t": 1.2,
+     "voz": "La Yapa le regala un cupón en su mes. Sin gastar sus puntos."
+    },
+    {
+     "tipo": "cierre",
+     "titulo": "Un saludo que *trae de vuelta*.",
+     "boton": "Prueba gratis 14 días",
+     "qr": "https://layapa.cl/demo",
+     "texto": "layapa.cl · sin contrato",
+     "voz": "Pruébala gratis en layapa punto ce ele."
+    }
+   ],
+   "texto": "Tu cliente de la marraqueta también está de cumpleaños 🎂🥖\n\nCon La Yapa ese día le llega un saludo de tu panadería, y si quieres, con puntos de regalo (por WhatsApp desde Yapa Conecta). También puedes darle un cupón solo para su mes, que no gasta sus puntos.\n\n¿Qué le regalarías tú? 👇\n\nPrueba gratis 14 días en layapa.cl (link en la bio). Pantallas reales de La Yapa con un local de ejemplo.\n\n#panaderia #panaderiachile #comerciolocal #colina #chicureo #pymechile #fidelizacion"
+  },
+  {
+   "id": "m10-cuanto-cuesta-15s",
+   "tipo": "reel",
+   "fecha": "2027-01-05",
+   "hora": "19:30",
+   "aprobado": false,
+   "redes": [
+    "instagram",
+    "facebook",
+    "tiktok"
+   ],
+   "tema": "Cuánto cuesta La Yapa",
+   "escenas": [
+    {
+     "tipo": "numero",
+     "numero": "$19.990",
+     "titulo": "al mes, *precio final*, exento de IVA.",
+     "voz": "La Yapa: diecinueve mil novecientos noventa al mes, precio final."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "*14 días gratis.* Sin contrato.",
+     "texto": "Soporte y saldo para mensajes incluidos.",
+     "voz": "Catorce días gratis, sin contrato."
+    },
+    {
+     "tipo": "cierre",
+     "titulo": "Pruébalo *antes* de pagar.",
+     "boton": "Prueba gratis 14 días",
+     "qr": "https://layapa.cl/demo",
+     "texto": "layapa.cl · sin contrato",
+     "voz": "Entra a layapa punto ce ele."
+    }
+   ],
+   "texto": "¿Cuánto cuesta La Yapa? 💸\n\nYapa Fideliza: $19.990 al mes\nYapa Conecta: $34.990 al mes\nYapa Reputación: $54.990 al mes\n\nPrecios finales, exentos de IVA, con boleta o factura exenta. Incluyen plataforma, soporte, actualizaciones y saldo para mensajes. 14 días gratis y sin contrato.\n\nPrueba gratis 14 días en layapa.cl (link en la bio).\n\n#comerciolocal #colina #chicureo #pymechile #fidelizacion #emprendimientochile"
+  },
+  {
+   "id": "m11-a-prueba-de-vivos-15s",
+   "tipo": "reel",
+   "fecha": "2027-01-06",
+   "hora": "19:30",
+   "aprobado": false,
+   "redes": [
+    "instagram",
+    "facebook",
+    "tiktok"
+   ],
+   "tema": "A prueba de vivos",
+   "escenas": [
+    {
+     "tipo": "gancho",
+     "titulo": "¿Puntos *desde la casa*? No.",
+     "voz": "¿Puntos desde la casa? No."
+    },
+    {
+     "tipo": "pasos",
+     "titulo": "*A prueba de vivos*",
+     "pasos": [
+      "Límite de visitas por día",
+      "Celular verificado",
+      "Canje con código que vence"
+     ],
+     "voz": "Límite por día, celular verificado y canje con código que vence."
+    },
+    {
+     "tipo": "cierre",
+     "titulo": "Premios para clientes, *no para vivos*.",
+     "boton": "Prueba gratis 14 días",
+     "qr": "https://layapa.cl/demo",
+     "texto": "layapa.cl · sin contrato",
+     "voz": "Pruébala gratis en layapa punto ce ele."
+    }
+   ],
+   "texto": "Premios para tus clientes, no para los vivos 😎\n\nLa Yapa pone límite de visitas por día, tiempo mínimo entre visitas, celular verificado, y si circula una copia de tu QR lo cambias por uno nuevo. También hay sticker NFC seguro, opcional. Para canjear, el cliente muestra un código que vence en minutos.\n\n¿Te han hecho trampa con el cartón? 👇\n\nPrueba gratis 14 días en layapa.cl (link en la bio). Pantallas reales de La Yapa con un local de ejemplo.\n\n#comerciolocal #colina #chicureo #pymechile #fidelizacion"
+  },
+  {
+   "id": "m13-almacenes-15s",
+   "tipo": "reel",
+   "fecha": "2027-01-08",
+   "hora": "19:30",
+   "aprobado": false,
+   "redes": [
+    "instagram",
+    "facebook",
+    "tiktok"
+   ],
+   "tema": "Almacenes: el vecino que se fue al súper",
+   "escenas": [
+    {
+     "tipo": "gancho",
+     "titulo": "El súper tiene tarjeta. *¿Y tu almacén?*",
+     "voz": "El súper tiene tarjeta de puntos. ¿Y tu almacén?"
+    },
+    {
+     "tipo": "captura",
+     "captura": "tarjeta-premios.png",
+     "titulo": "Ahora el almacén *también*",
+     "desde": 0,
+     "hasta": 0.1,
+     "toque": [
+      0.81,
+      0.27
+     ],
+     "toque_t": 1.2,
+     "voz": "Con La Yapa el vecino suma en cada compra y canjea su yapa."
+    },
+    {
+     "tipo": "cierre",
+     "titulo": "Que el vecino *vuelva a la esquina*.",
+     "boton": "Prueba gratis 14 días",
+     "qr": "https://layapa.cl/demo",
+     "texto": "layapa.cl · sin contrato",
+     "voz": "Pruébala gratis en layapa punto ce ele."
+    }
+   ],
+   "texto": "El súper tiene tarjeta de puntos. Tu almacén también puede 🛒\n\nCon La Yapa el vecino lleva la tarjeta de tu almacén en el celular, suma en cada compra y canjea su yapa con un toque.\n\n¿Qué premio darías en tu almacén? 👇\n\nPrueba gratis 14 días en layapa.cl (link en la bio). Pantallas reales de La Yapa con un local de ejemplo.\n\n#almacen #minimarket #almacendebarrio #comerciolocal #colina #chicureo #pymechile #fidelizacion"
+  },
+  {
+   "id": "m14-campanas-grupo-control-15s",
+   "tipo": "reel",
+   "fecha": "2027-01-10",
+   "hora": "19:30",
+   "aprobado": false,
+   "redes": [
+    "instagram",
+    "facebook",
+    "tiktok"
+   ],
+   "tema": "Campañas por WhatsApp con grupo de control",
+   "escenas": [
+    {
+     "tipo": "gancho",
+     "titulo": "Mandaste una promo. *¿Funcionó?*",
+     "voz": "Mandaste una promo por WhatsApp. ¿Funcionó?"
+    },
+    {
+     "tipo": "captura",
+     "captura": "nueva-campana.png",
+     "titulo": "Ves *cuántos volvieron*",
+     "ancho": 0.8,
+     "desde": 0.2,
+     "hasta": 0.8,
+     "voz": "Con La Yapa, un grupo no la recibe, y así ves cuántos volvieron."
+    },
+    {
+     "tipo": "cierre",
+     "titulo": "Promos que *se pueden medir*.",
+     "boton": "Prueba gratis 14 días",
+     "qr": "https://layapa.cl/demo",
+     "texto": "layapa.cl · sin contrato",
+     "voz": "Pruébala gratis en layapa punto ce ele."
+    }
+   ],
+   "texto": "¿Tu promo funcionó o solo pareció? 📊\n\nCon La Yapa mandas campañas por WhatsApp y una parte de tus clientes queda como grupo de control: no recibe el mensaje. Así ves cuántos volvieron gracias a la campaña. Desde Yapa Conecta, $140 por mensaje del saldo del plan.\n\n¿Cómo mides tus promos hoy? 👇\n\nPrueba gratis 14 días en layapa.cl (link en la bio). Pantallas reales de La Yapa con un local de ejemplo.\n\n#marketingdigital #whatsappbusiness #comerciolocal #colina #chicureo #pymechile #fidelizacion"
+  },
+  {
+   "id": "m15-heladerias-cupones-15s",
+   "tipo": "reel",
+   "fecha": "2027-01-12",
+   "hora": "19:30",
+   "aprobado": false,
+   "redes": [
+    "instagram",
+    "facebook",
+    "tiktok"
+   ],
+   "tema": "Heladerías en verano: cupones de cortesía",
+   "escenas": [
+    {
+     "tipo": "gancho",
+     "titulo": "Enero lleno. *¿Y marzo?*",
+     "voz": "Enero lleno. ¿Y en marzo, quién vuelve?"
+    },
+    {
+     "tipo": "captura",
+     "captura": "nuevo-cupon.png",
+     "titulo": "Un *cupón* para volver",
+     "ancho": 0.78,
+     "desde": 0,
+     "hasta": 0.5,
+     "toque": [
+      0.81,
+      0.24
+     ],
+     "toque_t": 1.2,
+     "voz": "Regálale un cupón para su próxima visita, en dos minutos."
+    },
+    {
+     "tipo": "cierre",
+     "titulo": "Que el verano *te deje clientes*.",
+     "boton": "Prueba gratis 14 días",
+     "qr": "https://layapa.cl/demo",
+     "texto": "layapa.cl · sin contrato",
+     "voz": "Pruébala gratis en layapa punto ce ele."
+    }
+   ],
+   "texto": "Enero lleno, marzo… ¿también? 🍦\n\nCon La Yapa creas cupones de cortesía en minutos: un porcentaje, un monto o un producto gratis, con la vigencia que tú eliges. Tu cliente lo ve en su cuenta y lo canjea sin gastar sus puntos.\n\n¿Qué cupón darías tú? 👇\n\nPrueba gratis 14 días en layapa.cl (link en la bio). Pantallas reales de La Yapa con un local de ejemplo.\n\n#heladeria #verano2027 #comerciolocal #colina #chicureo #pymechile #fidelizacion"
+  },
+  {
+   "id": "m16-resumen-lunes-15s",
+   "tipo": "reel",
+   "fecha": "2027-01-13",
+   "hora": "19:30",
+   "aprobado": false,
+   "redes": [
+    "instagram",
+    "facebook",
+    "tiktok"
+   ],
+   "tema": "El resumen del lunes",
+   "escenas": [
+    {
+     "tipo": "gancho",
+     "titulo": "¿Cuántos clientes *nuevos* tuviste?",
+     "voz": "¿Cuántos clientes nuevos tuviste la semana pasada?"
+    },
+    {
+     "tipo": "chips",
+     "titulo": "Cada lunes, *en tu correo*",
+     "chips": [
+      "Visitas",
+      "Clientes nuevos",
+      "Canjes",
+      "Opiniones"
+     ],
+     "voz": "La Yapa te lo manda cada lunes por correo."
+    },
+    {
+     "tipo": "cierre",
+     "titulo": "Tu semana, *en un correo*.",
+     "boton": "Prueba gratis 14 días",
+     "qr": "https://layapa.cl/demo",
+     "texto": "layapa.cl · sin contrato",
+     "voz": "Pruébala gratis en layapa punto ce ele."
+    }
+   ],
+   "texto": "¿Cuántos clientes nuevos tuviste la semana pasada? 📬\n\nCon La Yapa te llega cada lunes un resumen por correo: visitas, clientes nuevos, canjes y opiniones de tu local.\n\n¿Lo sabías sin mirar? 👇\n\nPrueba gratis 14 días en layapa.cl (link en la bio).\n\n#comerciolocal #colina #chicureo #pymechile #fidelizacion"
+  },
+  {
+   "id": "m18-fundadores-15s",
+   "tipo": "reel",
+   "fecha": "2027-01-15",
+   "hora": "19:30",
+   "aprobado": false,
+   "redes": [
+    "instagram",
+    "facebook",
+    "tiktok"
+   ],
+   "tema": "Oferta de fundadores",
+   "escenas": [
+    {
+     "tipo": "numero",
+     "numero": "50%",
+     "titulo": "menos por *6 meses* para los primeros locales.",
+     "voz": "Los primeros locales pagan la mitad por seis meses."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Son *10 cupos*.",
+     "texto": "Mientras queden. Y antes, 14 días gratis.",
+     "voz": "Son diez cupos, mientras queden."
+    },
+    {
+     "tipo": "cierre",
+     "titulo": "Sé de los *primeros*.",
+     "boton": "Prueba gratis 14 días",
+     "qr": "https://layapa.cl/demo",
+     "texto": "layapa.cl · sin contrato",
+     "voz": "Entra a layapa punto ce ele."
+    }
+   ],
+   "texto": "Oferta de fundadores 🚀\n\nLos primeros locales de La Yapa pagan 50% menos durante 6 meses. Son 10 cupos, mientras queden. Y antes, 14 días gratis para probarlo con tus clientes.\n\n¿Conoces un local que debería estar? Etiquétalo 👇\n\nPrueba gratis 14 días en layapa.cl (link en la bio).\n\n#comerciolocal #colina #chicureo #pymechile #fidelizacion #emprendimientochile"
+  },
+  {
+   "id": "m19-como-empiezas-15s",
+   "tipo": "reel",
+   "fecha": "2027-01-17",
+   "hora": "19:30",
+   "aprobado": false,
+   "redes": [
+    "instagram",
+    "facebook",
+    "tiktok"
+   ],
+   "tema": "Cómo empiezas en minutos",
+   "escenas": [
+    {
+     "tipo": "gancho",
+     "titulo": "Hoy lo pones, *mañana suma*.",
+     "voz": "Hoy lo pones, mañana suma."
+    },
+    {
+     "tipo": "pasos",
+     "titulo": "Así *empiezas*",
+     "pasos": [
+      "Creas tu cuenta",
+      "Pones tus premios",
+      "Imprimes tu QR"
+     ],
+     "voz": "Creas tu cuenta, pones tus premios e imprimes tu QR."
+    },
+    {
+     "tipo": "cierre",
+     "titulo": "Sin técnico, *sin contrato*.",
+     "boton": "Prueba gratis 14 días",
+     "qr": "https://layapa.cl/demo",
+     "texto": "layapa.cl · sin contrato",
+     "voz": "Pruébala gratis en layapa punto ce ele."
+    }
+   ],
+   "texto": "Hoy lo pones, mañana suma ⏱️\n\n1️⃣ Creas tu cuenta en minutos.\n2️⃣ Pones tus premios.\n3️⃣ Imprimes tu QR desde el panel.\n4️⃣ Lo dejas en la caja.\n\nEl sticker NFC es opcional.\n\nPrueba gratis 14 días en layapa.cl (link en la bio). Pantallas reales de La Yapa con un local de ejemplo.\n\n#comerciolocal #colina #chicureo #pymechile #fidelizacion #emprendimientochile"
+  },
+  {
+   "id": "m20-preguntas-15s",
+   "tipo": "reel",
+   "fecha": "2027-01-19",
+   "hora": "19:30",
+   "aprobado": false,
+   "redes": [
+    "instagram",
+    "facebook",
+    "tiktok"
+   ],
+   "tema": "Preguntas de dueños",
+   "escenas": [
+    {
+     "tipo": "gancho",
+     "titulo": "¿Mis clientes tienen que *descargar algo*?",
+     "voz": "¿Tus clientes tienen que descargar algo?"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "*No.* Escanean el QR y listo.",
+     "texto": "Su tarjeta queda en el celular.",
+     "voz": "No. Escanean el QR, y su tarjeta queda en el celular."
+    },
+    {
+     "tipo": "cierre",
+     "titulo": "Así de *simple*.",
+     "boton": "Prueba gratis 14 días",
+     "qr": "https://layapa.cl/demo",
+     "texto": "layapa.cl · sin contrato",
+     "voz": "Pruébala gratis en layapa punto ce ele."
+    }
+   ],
+   "texto": "Las 3 preguntas que más nos hacen 🙋\n\n¿Mis clientes descargan algo? No.\n¿Y los que compran por apps? También suman.\n¿Premios a cambio de reseñas? Nunca: se ganan por visitas.\n\n¿Cuál es la tuya? Déjala en los comentarios 👇\n\nPrueba gratis 14 días en layapa.cl (link en la bio).\n\n#comerciolocal #colina #chicureo #pymechile #fidelizacion"
   }
  ]
 }
