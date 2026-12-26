@@ -357,6 +357,29 @@ def buscar_lugar(q):
             print('::notice title=lugar-error::' + str(e)[:300])
 
 
+def descubrir(archivo):
+    """Solo lectura: revisa cuentas de Instagram de negocios (business_discovery) para armar la lista de locales a seguir.
+    No sigue a nadie ni publica nada."""
+    c = _cfg()
+    u = _usuario(c)
+    tk = urllib.parse.quote(c['token'])
+    campos = 'username,name,biography,website,followers_count,media_count,media.limit(1){timestamp}'
+    for loc in json.load(open(archivo, encoding='utf-8')):
+        for h in loc['h']:
+            try:
+                r = graph(f"{c['base']}/{VER}/{u}?fields=business_discovery.username({h}){{{campos}}}&access_token={tk}")
+            except MetaFreno:
+                raise
+            except Exception:
+                continue
+            b = r.get('business_discovery', {})
+            ult = ((b.get('media') or {}).get('data') or [{}])[0].get('timestamp', '')
+            print('::notice title=cuenta::' + json.dumps({'local': loc['n'], 'handle': b.get('username'), 'nombre': b.get('name'),
+                  'bio': (b.get('biography') or '')[:160].replace('\n', ' '), 'web': b.get('website'), 'seguidores': b.get('followers_count'),
+                  'publicaciones': b.get('media_count'), 'ultima': ult[:10]}, ensure_ascii=False).replace('%', '%25'))
+            time.sleep(1)
+
+
 def _esperar(c, cont, que, intentos=20, seg=20):
     for _ in range(intentos):
         r = graph(f"{c['base']}/{VER}/{cont}?fields=status_code&access_token={urllib.parse.quote(c['token'])}")
@@ -686,6 +709,8 @@ if __name__ == '__main__':
         revisar()
     elif a[0] == '--medir':
         medir()
+    elif a[0] == '--descubrir':
+        descubrir(a[1])
     elif a[0] == '--buscar-lugar':
         buscar_lugar(a[1] if len(a) > 1 else 'Colina')
     elif a[0] == '--solo-fb':
