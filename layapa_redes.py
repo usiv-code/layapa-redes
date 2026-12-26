@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """La Yapa · publicador de redes (Instagram, Facebook y TikTok), al estilo de Marea.
 
+  python layapa_redes.py --buffer-revisar           # comprueba la conexión con Buffer (TikTok), no publica
   python layapa_redes.py --pendiente                 # ¿toca publicar algo ahora? (escribe id=... en GITHUB_OUTPUT)
   python layapa_redes.py --texto ID                  # muestra el texto del post
   python layapa_redes.py --generar ID medios         # dibuja el reel / carrusel / historia en la carpeta
@@ -14,6 +15,7 @@ Solo publica posts con "aprobado": true en contenido.json. Facebook recibe los p
 "Compartir automáticamente en Facebook" activado en Instagram.
 """
 import datetime
+import buffer_tiktok
 import hashlib
 import json
 import os
@@ -553,9 +555,10 @@ def publicar(id_, carpeta):
             log(f"Facebook: {salida['facebook']}")
         except Exception as e:
             errores.append(f'Facebook: {e}')
-    if p['tipo'] == 'reel' and 'tiktok' in p.get('redes', []) and tiktok_activo():
+    if p['tipo'] == 'reel' and 'tiktok' in p.get('redes', []) and (buffer_tiktok.activo() or tiktok_activo()):
         try:
-            salida['tiktok'] = tiktok_subir(os.path.join(carpeta, info['archivos'][0]), info['texto'])
+            video = os.path.join(carpeta, info['archivos'][0])
+            salida['tiktok'] = buffer_tiktok.publicar(video, info['texto'], log) if buffer_tiktok.activo() else tiktok_subir(video, info['texto'])
             log(f"TikTok: {salida['tiktok']}")
         except Exception as e:
             errores.append(f'TikTok: {e}')
@@ -564,13 +567,14 @@ def publicar(id_, carpeta):
         'asunto': ('✅ La Yapa publicó' if salida['ok'] else '⚠️ La Yapa no pudo publicar') + f": {p.get('tema', id_)}",
         'texto': '\n'.join([f"Post: {p.get('tema', id_)} ({p['tipo']})",
                             f"Instagram: {(salida.get('instagram') or {}).get('permalink') or 'no publicado'}",
-                            f"Facebook: {(salida.get('facebook') or {}).get('permalink') or (salida.get('facebook') or {}).get('omitido') or 'no publicado'}",
+                            f"Facebook: {(salida.get('facebook') or {}).get('permalink') or (salida.get('facebook') or {}).get('omitido') or ('no va (las historias salen solo en Instagram)' if p['tipo'] == 'historia' else 'no publicado')}",
+                            *([f"TikTok: {(salida.get('tiktok') or {}).get('link') or 'enviado por Buffer'}"] if (salida.get('tiktok') or {}).get('modo') == 'buffer' else []),
                             *([f"TikTok: quedó en la bandeja de la app, publícalo desde ahí."] if (salida.get('tiktok') or {}).get('modo') == 'borrador' else []),
                             *(['', 'Para subirlo a TikTok:',
                                f"1. Descarga el video: {c['url']}/{info['archivos'][0]}",
                                '2. En TikTok toca +, elige el video y pega el texto de abajo.',
                                '3. Si quieres, cámbiale la música por una en tendencia y publica.',
-                               '', 'Texto:', info.get('texto', '')] if p['tipo'] == 'reel' and (salida.get('tiktok') or {}).get('modo') != 'borrador' else []),
+                               '', 'Texto:', info.get('texto', '')] if p['tipo'] == 'reel' and (salida.get('tiktok') or {}).get('modo') not in ('borrador', 'buffer') else []),
                             *(['', 'Errores:', *errores] if errores else [])])}
     with open(os.path.join(carpeta, f'resultado-{id_}.json'), 'w', encoding='utf-8') as f:
         json.dump(salida, f, ensure_ascii=False, indent=1)
@@ -695,6 +699,8 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if not a:
         print(__doc__)
+    elif a[0] == '--buffer-revisar':
+        buffer_tiktok.revisar()
     elif a[0] == '--pendiente':
         pendiente()
     elif a[0] == '--texto':

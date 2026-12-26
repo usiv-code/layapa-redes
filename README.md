@@ -95,3 +95,14 @@ Instagram **no permite crear destacadas por API**. Por eso se arman en dos parte
 ## Ubicación en reels y carruseles
 
 El programa pone una ubicación (por ejemplo Colina) en cada reel y carrusel si hay un número de ubicación en la variable `IG_LOCATION_ID` (Settings → Secrets and variables → Actions → Variables) o en `"ubicacion_id"` de `contenido.json`. El número es el de la ubicación en Instagram: busca "Colina" en la pestaña Lugares de Instagram, abre la ubicación y copia el número que sale en su enlace (`instagram.com/explore/locations/NÚMERO/...`). Si Instagram no acepta la ubicación, publica igual sin ella. Sin número, publica sin ubicación.
+
+## TikTok por Buffer (como Marea)
+
+TikTok no aprueba apps que solo publican en la cuenta de su dueño, por eso con la app propia los reels quedan en la bandeja de la app. Con Buffer salen solos y en público, igual que en Marea.
+
+1. En **publish.buffer.com/settings/channels**, conecta el TikTok **@layapausiv** (puede ser la misma cuenta de Buffer de Marea).
+2. En **publish.buffer.com/settings/api**, crea una clave con lectura y escritura de `account`, `posts` y `assets` (o usa la de Marea si es la misma cuenta).
+3. En GitHub → **layapa-redes → Settings → Secrets and variables → Actions**, guárdala como `BUFFER_API_KEY`.
+4. **Actions → Probar TikTok por Buffer** comprueba la conexión sin publicar.
+
+Si la cuenta de Buffer tiene varios TikTok, se usa el que se llama `layapausiv` (o el de la variable `BUFFER_CANAL_ID`). Sin `BUFFER_API_KEY` se sigue usando la bandeja de la app. Los videos se marcan como hechos con IA por la voz sintética (`TIKTOK_IA=no` lo quita).

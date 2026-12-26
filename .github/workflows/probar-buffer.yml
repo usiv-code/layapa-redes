@@ -1,0 +1,20 @@
+name: Probar TikTok por Buffer
+# Solo revisa la clave y el canal de TikTok en Buffer. No publica nada.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      BUFFER_CANAL_ID: ${{ vars.BUFFER_CANAL_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r requirements.txt
+      - name: Revisar conexión con Buffer
+        run: python layapa_redes.py --buffer-revisar

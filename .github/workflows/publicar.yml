@@ -41,6 +41,10 @@ jobs:
       TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
       TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
       TIKTOK_MODO: ${{ vars.TIKTOK_MODO || 'borrador' }}
+      # TikTok por Buffer, como Marea (se usa en vez de la app propia cuando existe el secreto)
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      BUFFER_CANAL_ID: ${{ vars.BUFFER_CANAL_ID }}
+      TIKTOK_IA: ${{ vars.TIKTOK_IA || 'si' }}
       TIKTOK_REDIRECT_URI: ${{ vars.TIKTOK_REDIRECT_URI }}
       TIKTOK_REFRESH_NUEVO_ARCHIVO: /tmp/tiktok-refresh
       AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
