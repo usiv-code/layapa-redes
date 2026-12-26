@@ -27,5 +27,5 @@ jobs:
         if: ${{ !cancelled() }}
         run: python layapa_redes.py --medir
       - name: Revisar cuentas de locales de Colina (no sigue ni publica)
-        if: ${{ !cancelled() && github.ref_name != 'main' && hashFiles('candidatos-colina.json') != '' }}
+        if: ${{ false }}
         run: python layapa_redes.py --descubrir candidatos-colina.json

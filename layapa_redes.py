@@ -311,7 +311,7 @@ def medir():
                 ultimo = str(e)[:160]
         return {'error': ultimo}
 
-    cuenta = graph(f"{c['base']}/{VER}/{u}?fields=followers_count,media_count&access_token={tk}")
+    cuenta = graph(f"{c['base']}/{VER}/{u}?fields=followers_count,follows_count,media_count&access_token={tk}")
     medios = graph(f"{c['base']}/{VER}/{u}/media?fields=id,caption,media_type,media_product_type,timestamp,permalink,like_count,comments_count&limit=50&access_token={tk}")
     for m in medios.get('data', []):
         tipo = m.get('media_product_type') or m.get('media_type')
@@ -331,9 +331,9 @@ def medir():
     except Exception as e:
         log(f'No pude leer historias activas: {e}')
     log(f"Seguidores: {cuenta.get('followers_count')} · publicaciones: {cuenta.get('media_count')}")
-    print(f"::notice title=cuenta::seguidores={cuenta.get('followers_count')} publicaciones={cuenta.get('media_count')}")
+    print(f"::notice title=cuenta::seguidores={cuenta.get('followers_count')} seguidos={cuenta.get('follows_count')} publicaciones={cuenta.get('media_count')}")
     for f in filas:
-        print('::notice title=medida::' + json.dumps(f, ensure_ascii=False).replace('%', '%25').replace('\n', ' '))
+        print('MEDIDA ' + json.dumps(f, ensure_ascii=False).replace('\n', ' '))
     with open(os.path.join(os.environ.get('RUNNER_TEMP', '.'), 'medidas.json'), 'w', encoding='utf-8') as fh:
         json.dump({'cuenta': cuenta, 'publicaciones': filas}, fh, ensure_ascii=False, indent=1)
     if os.environ.get('GITHUB_STEP_SUMMARY'):
