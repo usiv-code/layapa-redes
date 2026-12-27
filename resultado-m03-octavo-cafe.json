@@ -1,0 +1,24 @@
+{
+ "id": "m03-octavo-cafe",
+ "tipo": "reel",
+ "fecha": "2026-12-27T19:32:23-03:00",
+ "ok": true,
+ "instagram": {
+  "id": "18161849026523563",
+  "permalink": "https://www.instagram.com/reel/DheAhQfhOj5/"
+ },
+ "facebook": {
+  "id": "2305481140401751",
+  "permalink": "https://www.facebook.com/2305481140401751"
+ },
+ "tiktok": {
+  "modo": "borrador",
+  "publish_id": "v_inbox_file~v2.7724115339839195142",
+  "estado": "SEND_TO_USER_INBOX"
+ },
+ "errores": [],
+ "correo": {
+  "asunto": "✅ La Yapa publicó: El 8° café: así funciona para tu cliente",
+  "texto": "Post: El 8° café: así funciona para tu cliente (reel)\nInstagram: https://www.instagram.com/reel/DheAhQfhOj5/\nFacebook: https://www.facebook.com/2305481140401751\nTikTok: quedó en la bandeja de la app, publícalo desde ahí."
+ }
+}
