@@ -1,20 +1,47 @@
 name: Probar TikTok por Buffer
-# Solo revisa la clave y el canal de TikTok en Buffer. No publica nada.
+# revisar: solo comprueba la clave y el canal de TikTok en Buffer, no publica nada.
+# publicar: sube a TikTok por Buffer el reel del id indicado (ya renderizado en la rama medios), con su texto de contenido.json.
 on:
   workflow_dispatch:
+    inputs:
+      modo:
+        description: 'revisar = solo comprueba la conexión · publicar = sube a TikTok el reel del id'
+        type: choice
+        options: ['revisar', 'publicar']
+        default: 'revisar'
+      id:
+        description: 'id del reel (solo para publicar), p. ej. m03-octavo-cafe'
+        required: false
 permissions:
   contents: read
 jobs:
-  revisar:
+  buffer:
     runs-on: ubuntu-latest
     env:
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
       BUFFER_CANAL_ID: ${{ vars.BUFFER_CANAL_ID }}
+      TIKTOK_IA: ${{ vars.TIKTOK_IA || 'si' }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        if: inputs.modo == 'publicar'
+        with:
+          ref: medios
+          path: medios
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -q -r requirements.txt
       - name: Revisar conexión con Buffer
         run: python layapa_redes.py --buffer-revisar
+      - name: Publicar el reel en TikTok
+        if: inputs.modo == 'publicar'
+        env:
+          ID: ${{ inputs.id }}
+        run: |
+          python - <<'PY'
+          import json, os, buffer_tiktok
+          id_ = os.environ['ID'].strip()
+          p = next(x for x in json.load(open('contenido.json'))['publicaciones'] if x['id'] == id_)
+          assert p['tipo'] == 'reel', 'solo reels'
+          print('Resultado:', json.dumps(buffer_tiktok.publicar(f'medios/{id_}-reel.mp4', p['texto'])))
+          PY
