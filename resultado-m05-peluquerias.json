@@ -1,0 +1,25 @@
+{
+ "id": "m05-peluquerias",
+ "tipo": "reel",
+ "fecha": "2026-12-29T19:32:45-03:00",
+ "ok": true,
+ "instagram": {
+  "id": "17996368749083587",
+  "permalink": "https://www.instagram.com/reel/DhjKJpvQc-H/"
+ },
+ "facebook": {
+  "id": "1163385919912402",
+  "permalink": "https://www.facebook.com/1163385919912402"
+ },
+ "tiktok": {
+  "modo": "buffer",
+  "publish_id": "6b343547131484acae34542c",
+  "estado": "sent",
+  "link": "https://tiktok.com/@layapausiv/video/7724857737770831124"
+ },
+ "errores": [],
+ "correo": {
+  "asunto": "✅ La Yapa publicó: Peluquerías y barberías: te echamos de menos",
+  "texto": "Post: Peluquerías y barberías: te echamos de menos (reel)\nInstagram: https://www.instagram.com/reel/DhjKJpvQc-H/\nFacebook: https://www.facebook.com/1163385919912402\nTikTok: https://tiktok.com/@layapausiv/video/7724857737770831124"
+ }
+}
