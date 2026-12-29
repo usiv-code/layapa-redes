@@ -3,6 +3,8 @@
 # si toca, lanza "Publicar" una sola vez por turno: si Meta falla, no insiste.
 # Antes de terminar se vuelve a lanzar solo, así nunca se detiene. Los cron de GitHub llegan tarde,
 # por eso este vigía. El cron de abajo solo lo revive si algún día la cadena se corta.
+# Si ya hay un vigía activo, el nuevo termina en verde sin hacer nada (antes se cancelaban entre ellos
+# y cada cancelación mandaba un correo de error).
 # Para detenerlo: Actions → Vigía → ... → Disable workflow.
 name: Vigía
 
@@ -15,10 +17,6 @@ permissions:
   contents: read
   actions: write
 
-concurrency:
-  group: vigia
-  cancel-in-progress: true
-
 jobs:
   vigilar:
     runs-on: ubuntu-latest
@@ -29,11 +27,31 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       PUBLIC_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
     steps:
+      - name: ¿Ya hay otro vigía activo?
+        id: turno
+        run: |
+          # Mira solo vigías más antiguos que este. Si uno sigue en su turno, este termina en verde (ese lanzará el relevo).
+          # Si el otro está terminando su turno (más de 330 min), espera a que termine y sigue: así nunca hay dos a la vez.
+          for i in $(seq 1 60); do
+            DESDE=$(date -u -d '-330 minutes' +%FT%TZ)
+            R=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/vigia.yml/runs?per_page=20" --jq \
+              "[.workflow_runs[] | select(.id < $GITHUB_RUN_ID and (.status == \"in_progress\" or .status == \"queued\"))] as \$o
+               | \"\\([\$o[] | select(.run_started_at > \"$DESDE\")] | length) \\(\$o | length)\"") || R=
+            if [ -z "$R" ]; then sleep 30; continue; fi
+            read -r EN_TURNO ACTIVOS <<< "$R"
+            if [ "$EN_TURNO" -gt 0 ]; then echo "Ya hay un vigía activo; este termina sin hacer nada."; echo "seguir=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+            if [ "$ACTIVOS" -eq 0 ]; then echo "Este vigía toma el turno."; exit 0; fi
+            echo "El vigía anterior está cerrando su turno; espero."; sleep 30
+          done
+          echo "No pude confirmar el turno; este termina sin hacer nada (el cron lo revive)."; echo "seguir=no" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
+        if: steps.turno.outputs.seguir != 'no'
       - uses: actions/setup-python@v5
+        if: steps.turno.outputs.seguir != 'no'
         with:
           python-version: '3.12'
       - name: Vigilar y lanzar "Publicar" a la hora
+        if: steps.turno.outputs.seguir != 'no'
         run: |
           FIN=$(( $(date +%s) + 340*60 ))
           declare -A lanzado
@@ -52,5 +70,5 @@ jobs:
           done
           echo "Fin de turno $(date '+%F %H:%M'): relevo al próximo vigía"
       - name: Lanzar el relevo
-        if: always() && !cancelled()
+        if: always() && !cancelled() && steps.turno.outputs.seguir != 'no'
         run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/vigia.yml/dispatches" -f ref=main
