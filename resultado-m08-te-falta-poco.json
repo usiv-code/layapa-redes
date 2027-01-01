@@ -1,0 +1,25 @@
+{
+ "id": "m08-te-falta-poco",
+ "tipo": "reel",
+ "fecha": "2027-01-01T19:32:18-03:00",
+ "ok": true,
+ "instagram": {
+  "id": "18179818000458032",
+  "permalink": "https://www.instagram.com/reel/Dhq4fB2w7tX/"
+ },
+ "facebook": {
+  "id": "2394221614316291",
+  "permalink": "https://www.facebook.com/2394221614316291"
+ },
+ "tiktok": {
+  "modo": "buffer",
+  "publish_id": "6b3829997dc5efb2737a2cdc",
+  "estado": "sent",
+  "link": "https://tiktok.com/@layapausiv/video/7725970823718161685"
+ },
+ "errores": [],
+ "correo": {
+  "asunto": "✅ La Yapa publicó: Te falta poco: el aviso que trae de vuelta",
+  "texto": "Post: Te falta poco: el aviso que trae de vuelta (reel)\nInstagram: https://www.instagram.com/reel/Dhq4fB2w7tX/\nFacebook: https://www.facebook.com/2394221614316291\nTikTok: https://tiktok.com/@layapausiv/video/7725970823718161685"
+ }
+}
